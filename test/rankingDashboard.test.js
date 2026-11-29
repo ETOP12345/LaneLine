@@ -79,7 +79,7 @@ test('original dashboard renders live payloads, teams, age switches and swimmer 
   function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',style:{},handlers:{},classList:{toggle(){}},insertAdjacentHTML(position,text){this.innerHTML+=text;},addEventListener(type,handler){this.handlers[type]=handler;},getBoundingClientRect(){return {height:1000,top:250};}});return elements.get(id);}
   const messages=[],parent={postMessage(message){messages.push(message);}},location={origin:'http://localhost:5180'};
   const document={querySelector:element,getElementById:id=>element('#'+id),querySelectorAll:()=>[],body:element('body'),addEventListener(){}};
-  const context=vm.createContext({document,parent,location,window:{addEventListener(type,fn){listeners[type]=fn;}},ResizeObserver:class{observe(){}},console});
+  const context=vm.createContext({document,parent,location,matchMedia:()=>({matches:false}),window:{addEventListener(type,fn){listeners[type]=fn;}},ResizeObserver:class{observe(){}},console});
   const html=D.shell(fs.readFileSync(path.join(__dirname,'../western-zone-dashboard/index.html'),'utf8'));
   for(const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(script[1],context);
   const sw={id:'test',name:'Test Swimmer',team:'Test Club',ageGroup:'12',division:'boys',bestTimes:[{event:'50 Free SCY',time:'26.00'},{event:'100 Free SCY',time:'58.00'},{event:'200 Free SCY',time:'2:06.00'}]};
@@ -93,7 +93,14 @@ test('original dashboard renders live payloads, teams, age switches and swimmer 
   assert.match(element('#rankingEventNav').innerHTML,/data-event="50 Free"/);
   const row=data.groups['11-12|M'][0];
   data.groups['11-12|M']=Array.from({length:60},(_,i)=>({...row,name:'Swimmer '+i,rank:i+1,events:row.events.map(e=>({...e,rank:i+1}))}));
+  context.matchMedia=()=>({matches:true});
   listeners.message({source:parent,origin:location.origin,data:{type:'laneline-ranking-data',data}});
+  assert.equal([...element('#rankingBody').innerHTML.matchAll(/<tr data-name=/g)].length,10);
+  assert.match(element('#rankingPager').innerHTML,/Page 1 of 5/);
+  element('#rankingPager').onclick({target:{closest(){return {dataset:{step:'1'}};}}});
+  assert.match(element('#rankingPager').innerHTML,/Page 2 of 5/);
+  assert.doesNotMatch(element('#rankingBody').innerHTML,/data-name="Swimmer 0"/);
+  context.matchMedia=()=>({matches:false});
   element('#rankingEventNav').handlers.click({target:{closest(){return {dataset:{event:'50 Free'}};}}});
   assert.equal(element('#detailTitle').textContent,'50 Free Rankings');
   assert.match(element('#detailBody').innerHTML,/Swimmer 59/);

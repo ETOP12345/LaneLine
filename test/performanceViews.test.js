@@ -105,7 +105,7 @@ test('meet standards split into balanced tables without dropping events',()=>{
   const section={};
   const values={'standards-meet':'test'};
   const context={
-    document:{getElementById:id=>id==='standards-results'?section:{value:values[id]}},
+    document:{querySelector:()=>({}),getElementById:id=>id==='standards-results'?section:{value:values[id]}},
     verifiedStandardsData:{meets:[{id:'test',label:'Test',edition:'2026',cuts:{
       'boys|12|50 free scy':{},'boys|12|100 free scy':{},'boys|12|200 free scy':{}
     }}],motivationalSource:{edition:'2026'}},

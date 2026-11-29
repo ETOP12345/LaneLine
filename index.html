@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ui-media/app-icon-180.png?v=2">
 <script>try{const a=localStorage.getItem('laneline-appearance');document.documentElement.dataset.theme=a==='dark'||a!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}catch{}</script>
-<link rel="stylesheet" href="mobile-app.css">
 <script src="mobile-app.js" defer></script>
 <title>LaneLine — Swim Coaching</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,6 +284,7 @@ footer p{font-size:12px;color:rgba(255,255,255,.35)}
 footer span{color:var(--lane)}
 </style>
 <link rel="stylesheet" href="performance.css">
+<link rel="stylesheet" href="mobile-app.css">
 </head>
 <body>
 
@@ -427,7 +427,7 @@ footer span{color:var(--lane)}
     <div class="card-section">
       <div class="section-label">Best times</div>
       <p id="swimmer-refresh-status" role="status" style="font-size:12px;color:var(--muted)"></p>
-      <div class="meet-disclaimer"><p>Published time cuts only. Meet age, qualifying dates, membership, and entry rules still apply. Regional 2026 cuts are reference-only.</p></div>
+      <details class="meet-disclaimer cuts-explainer"><summary>About these time cuts</summary><p>Published time cuts only. Meet age, qualifying dates, membership, and entry rules still apply. Regional 2026 cuts are reference-only.</p></details>
       <div class="best-tools">
         <div class="field">
           <label>Course</label>
@@ -569,6 +569,7 @@ footer span{color:var(--lane)}
         </div>
         <div class="field"><label for="standards-meet">Standard</label><select id="standards-meet" onchange="renderStandardsPage()"><option value="motivational">National motivational</option></select></div>
         <div class="field"><label for="standards-course">Course</label><select id="standards-course" onchange="renderStandardsPage()"><option>SCY</option><option>LCM</option><option>SCM</option></select></div>
+        <div class="field mobile-standards-tier"><label for="standards-tier">National tier</label><select id="standards-tier" onchange="renderStandardsPage()"><option>BB</option><option selected>A</option><option>AA</option><option>AAA</option><option>AAAA</option></select></div>
       </div>
     </div>
     <div class="card-section" id="standards-results">
@@ -1764,6 +1765,7 @@ function renderBestTimes() {
           <td data-label="Next achievement"><span class="time-val">${row.nextDrop}</span>${Number.isFinite(row.nextDropSeconds)&&row.nextDropSeconds>0?`<div class="race-track" title="${(row.nextDropSeconds/parseRaceTime(row.time)*100).toFixed(2)}% time drop needed"><span style="width:${Math.max(4,100-row.nextDropSeconds/parseRaceTime(row.time)*100)}%;background:#2484d8"></span></div><small>${(row.nextDropSeconds/parseRaceTime(row.time)*100).toFixed(2)}% drop</small>`:''}${renderAllTargetDrops(row,sw)}</td>
           <td data-label="Time cuts met"><div class="qual-list">${row.qualifies.map(q => `<span class="qual-chip">${escapeHtml(q)}</span>`).join('') || '—'}</div></td>
           <td class="best-row-toggle"><button type="button" aria-label="Details for ${escapeHtml(row.event)}" aria-expanded="false" onclick="const expanded=this.closest('tr').classList.toggle('best-expanded');this.setAttribute('aria-expanded',String(expanded))" title="Meet and targets"><span aria-hidden="true">+</span></button></td>
+          <td class="mobile-race-detail">${escapeHtml(row.meet||'Meet unavailable')} · ${escapeHtml(row.date||'Date unavailable')}</td>
         </tr>`).join('')}
       </tbody>
     </table></div>
@@ -1817,7 +1819,7 @@ function renderInsights(page) {
     const progress=goal?LaneLineInsights.goalProgress(goal,row.time):null;
     return `<article class="insight-row"><div class="insight-heading"><h3>${escapeHtml(row.event)}</h3><strong>${escapeHtml(row.time)}</strong></div>${goal?`<div class="insight-meta">Pinned: ${escapeHtml(goal.label)} · ${escapeHtml(goal.cut)} · Set ${escapeHtml(goal.created)}</div><div class="insight-heading"><span>${progress?.met?'<span class="goal-stamp">Goal reached</span>':progress?progress.drop.toFixed(2)+'s to go':'Target saved'}</span><span>${progress?Math.round(progress.progress)+'%':''}</span></div><div class="race-track"><span style="width:${progress?.progress||0}%"></span></div><div class="insight-meta">Starting best: ${escapeHtml(goal.baseline)}</div><button class="btn-ghost" onclick="removePersonalGoal(${i})">Remove goal</button>`:''}${targets.length?`<div class="goal-actions"><select id="goal-target-${i}" aria-label="Target for ${escapeHtml(row.event)}">${targets.map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)} · ${escapeHtml(t.cut)} · drop ${t.dropSeconds.toFixed(2)}s</option>`).join('')}</select><button class="btn-secondary" onclick="pinPersonalGoal(${i})">${goal?'Replace goal':'Pin goal'}</button></div>`:'<p class="insight-meta">No further published targets for this event.</p>'}</article>`;
   }).join('');
-  out.insertAdjacentHTML('afterbegin',renderMeetPlanner(sw));
+  out.insertAdjacentHTML('beforeend',renderMeetPlanner(sw));
 }
 function readPersonalGoals(){try{const value=JSON.parse(localStorage.getItem('laneline-personal-goals')||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}}
 function renderMeetPlanner(sw){
@@ -2491,11 +2493,12 @@ function renderStandardsPage() {
     const x=parseStandardsEvent(a.event),y=parseStandardsEvent(b.event);
     return x.stroke.localeCompare(y.stroke)||x.distance-y.distance;
   });
+  document.querySelector('.mobile-standards-tier').hidden=!!meet;
   const columns = meet ? ['Cut'] : nationalStandardsDisplayOrder.map(label => 'Nat. '+label);
   const split = Math.ceil(rows.length / 2);
   const groups = meet && rows.length > 1 ? [rows.slice(0,split),rows.slice(split)] : [rows];
   const tables = rows.length ? groups.map((group,index)=>`
-    <table class="times-table standards-table" aria-label="${groups.length > 1 ? 'Meet cuts, part '+(index+1) : meet ? 'Meet cuts' : 'National motivational cuts'}"><thead><tr><th scope="col">Event</th>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+    <table class="times-table standards-table" ${meet?'':`data-mobile-tier="${nationalStandardsDisplayOrder.indexOf(document.getElementById('standards-tier').value)+2}"`} aria-label="${groups.length > 1 ? 'Meet cuts, part '+(index+1) : meet ? 'Meet cuts' : 'National motivational cuts'}"><thead><tr><th scope="col">Event</th>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
     <tbody>${group.map(row=>`<tr><td>${formatStandardsEvent(row.event)}</td>${(meet ? [row.cuts.cut] : nationalStandardsDisplayOrder.map(label=>row.cuts[label])).map(value=>`<td><span class="time-val">${value || 'Not offered'}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`).join('') : '';
   section.innerHTML = `<h3 class="standards-course-title">${escapeHtml(meet?.label || 'National Motivational')} · ${escapeHtml(source.edition)} · ${course}</h3>
     ${meet?.reference ? '<p class="standards-warning">Prior-edition reference only. Upcoming regional standards are not published on the PNS standards page.</p>' : ''}

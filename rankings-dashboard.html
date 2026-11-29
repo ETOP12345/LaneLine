@@ -93,6 +93,24 @@ setupControls();render();
 function pill(e){return '<button class="pill event-link" data-event="'+esc(e.event)+'" title="'+esc(e.event+' #'+e.rank+' · '+e.swim.time+' · '+fmtDate(e.swim.date)+' · '+(e.swim.meet||'Meet unavailable'))+'"><span>'+esc(e.event)+'</span><strong>#'+e.rank+'</strong><span>'+esc(e.swim.time)+'</span></button>'}
 function statusClass(s){return s==='Top 12'?'selected':s==='Top 14'?'alternate':'outside'}
 function reportHeight(){parent.postMessage({type:'laneline-ranking-height',height:Math.ceil(document.body.getBoundingClientRect().height)},location.origin)}
+const fullRankingTable=renderTable;
+let rankingPage=0,rankingPageKey='';
+renderTable=function(rows){
+  const phone=matchMedia('(max-width:700px)').matches;
+  const key=rows.map(r=>r.name).join('|');if(key!==rankingPageKey){rankingPage=0;rankingPageKey=key;}
+  const size=phone?10:50,pages=Math.max(1,Math.ceil(rows.length/size));rankingPage=Math.min(rankingPage,pages-1);
+  fullRankingTable(rows.slice(rankingPage*size,(rankingPage+1)*size));
+  let pager=document.getElementById('rankingPager');
+  if(!pager){pager=document.createElement('div');pager.id='rankingPager';pager.className='ranking-pager';document.querySelector('#rankingBody').closest('.table-wrap').after(pager);}
+  pager.hidden=pages<=1;
+  pager.innerHTML='<button type="button" data-step="-1" '+(rankingPage===0?'disabled':'')+'>Previous</button><span>Page '+(rankingPage+1)+' of '+pages+'</span><button type="button" data-step="1" '+(rankingPage===pages-1?'disabled':'')+'>Next</button>';
+  pager.onclick=event=>{const button=event.target.closest('[data-step]');if(!button)return;rankingPage+=Number(button.dataset.step);renderTable(rows);reportHeight();parent.postMessage({type:'laneline-ranking-detail',offset:Math.max(0,Math.round(document.querySelector('#swimmersView .rank-panel').getBoundingClientRect().top))},location.origin);};
+  if(phone)document.querySelectorAll('#rankingBody tr[data-name]').forEach(row=>{
+    const button=document.createElement('button');button.type='button';button.className='ranking-expand';button.textContent='Events & details';button.setAttribute('aria-expanded','false');
+    button.onclick=event=>{event.stopPropagation();const expanded=row.classList.toggle('ranking-expanded');button.setAttribute('aria-expanded',String(expanded));reportHeight();};
+    row.cells[1].append(button);
+  });
+};
 function renderEventNav(){document.getElementById('rankingEventNav').innerHTML=DATA.eventOrder.map(event=>'<button type="button" data-event="'+esc(event)+'" aria-pressed="'+(state.detail.type==='event'&&state.detail.event===event)+'">'+esc(event)+'</button>').join('')}
 function scrollRankingDetail(){reportHeight();const panel=document.querySelector('.detail-panel');if(panel)parent.postMessage({type:'laneline-ranking-detail',offset:Math.max(0,Math.round(panel.getBoundingClientRect().top))},location.origin)}
 function openRankingEvent(event){state.selected='';state.tab='swimmers';state.detail={type:'event',event};state.mobileDetail=true;render();scrollRankingDetail()}
@@ -179,5 +197,8 @@ table tbody td:nth-child(n+4){grid-column:1/-1}
 .team-row{grid-template-columns:minmax(0,1fr);gap:6px}.team-name{overflow-wrap:anywhere}
 .panel-head{flex-wrap:wrap}.relay-team summary{grid-template-columns:28px minmax(0,1fr) auto}
 }
+.ranking-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}.ranking-pager[hidden]{display:none}.ranking-pager button,.ranking-expand{min-height:44px;border:1px solid #aacde9;border-radius:6px;padding:6px 10px;background:#e9f3ff;color:#175eae;cursor:pointer}.ranking-pager button:disabled{opacity:.45}.ranking-expand{display:block;margin-top:6px;font-size:11px}
+@media(max-width:700px){#rankingBody .rank-change{display:none}#rankingBody .ranking-expanded .rank-change{display:block;font-size:9px;overflow-wrap:normal}#rankingBody td:first-child{white-space:nowrap}}
+@media(max-width:700px){#rankingBody tr:not(.ranking-expanded) td:nth-child(n+4){display:none}#rankingBody tr{grid-template-columns:28px minmax(0,1fr) minmax(65px,.6fr)}#rankingBody tr td:nth-child(3){font-size:11px}#rankingBody tr.ranking-expanded td:nth-child(4)::before{content:'Top-six rank total: ';font-weight:600}.ranking-expanded td:nth-child(6)::before{content:'Tie-break cuts: ';font-weight:600}}
 </style></body>
 </html>
