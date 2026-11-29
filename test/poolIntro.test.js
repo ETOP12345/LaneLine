@@ -3,6 +3,12 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {lapPose,poolTransition,cameraAtProgress,snapDestination,fullLaneSwimmers,poolPresentation}=require('../pool-intro')({});
+test('phone intro uses six lanes with one swimmer per lane',()=>{
+  const mobile=require('../pool-intro')({innerWidth:390}).fullLaneSwimmers();
+  assert.equal(mobile.length,6);
+  assert.deepEqual(mobile.map(s=>s.laneIndex),[0,1,2,3,4,5]);
+  assert.equal(fullLaneSwimmers().length,36);
+});
 
 test('fullscreen swimmers are more visible and ease back to the original banner sizing',()=>{
   for(const lane of [18,36,68,140]){

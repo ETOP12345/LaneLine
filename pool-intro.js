@@ -3,7 +3,8 @@
   else factory(root).init();
 })(typeof globalThis==='object'?globalThis:this,function(env){
   let initialized=false;
-  const cameraZoom=1.5,laneCount=18;
+  const compactPool=env.innerWidth>0&&env.innerWidth<=760;
+  const cameraZoom=1.5,laneCount=compactPool?6:18;
   const smoothstep=value=>value*value*(3-2*value);
   function poolPresentation(progress,laneWidth){
     const wide=1-smoothstep(Math.max(0,Math.min(1,progress)));
@@ -24,7 +25,7 @@
     }
     return {x:Math.max(-6,Math.min(6,dx)),y:Math.max(-5,Math.min(5,dy))};
   }
-  function fullLaneSwimmers(){return Array.from({length:laneCount*2},(_,index)=>({index,laneIndex:Math.floor(index/2)}));}
+  function fullLaneSwimmers(){const perLane=compactPool?1:2;return Array.from({length:laneCount*perLane},(_,index)=>({index,laneIndex:Math.floor(index/perLane)}));}
   function snapDestination(scroll,distance,fromBanner=false){
     if(distance<=0||scroll<=1||scroll>=distance-1)return null;
     return scroll<distance*(fromBanner ? .3 : .5)?0:distance;
@@ -127,6 +128,12 @@
       }
     }
     function swimmer(x,y,pose,stroke,seconds,index,presentation){
+      if(compactPool){
+        const copy=layer.querySelector('.pool-intro-copy').getBoundingClientRect();
+        const bounds=scene.getBoundingClientRect(),screenX=bounds.left+x*currentZoom,screenY=bounds.top+y*currentZoom;
+        if(screenX>copy.left-30&&screenX<copy.right+30&&screenY>copy.top-45&&screenY<copy.bottom+45)return;
+        if(screenY>height-150)return;
+      }
       env.LaneLineMotion?.drawBannerSwimmer(ctx,{...pose,stroke,start:index*170,female:index%2===1,skin:['#f6cfa3','#c48d66','#8d5d46'][index%3],color:'#8cdcff',opacity:presentation.swimmerOpacity},x,y,seconds*1000,presentation.swimmerScale,pose.angle);
     }
     function draw(seconds){

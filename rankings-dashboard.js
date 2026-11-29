@@ -162,6 +162,19 @@ th,td{padding:7px 8px}th{font-size:10px}td{font-size:12px;vertical-align:middle}
 @media(max-width:1150px){.content-grid{grid-template-columns:1fr}.event-list{grid-template-columns:repeat(3,minmax(135px,1fr))}}
 @media(max-width:700px){main{padding:8px}.controls{grid-template-columns:1fr 1fr}.field select{height:36px}.ranking-event-nav button{min-height:34px}.event-list{grid-template-columns:repeat(2,minmax(135px,1fr))}.relay-team summary{grid-template-columns:28px 1fr auto}.relay-legs{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){header{padding:12px}h1{font-size:22px}.status-band{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}.status-band>div{padding:8px}.status-band strong{font-size:20px}.controls{gap:8px;padding:8px;margin-bottom:8px}.tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;margin-bottom:8px}.tab-button{flex-shrink:0;min-height:44px;padding:8px 10px}.ranking-event-nav{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:8px}.ranking-event-nav button{flex-shrink:0;min-height:44px}.panel-head,.detail-body{padding:10px}.panel-head h2{font-size:18px}th,td{padding:8px;font-size:12px}.relay-team summary{padding:10px;gap:6px}.relay-total{font-size:17px}.relay-roster{gap:6px}.relay-roster>span{font-size:12px}.relay-legs{padding:10px;gap:10px}.disclaimer{padding:8px;font-size:12px;margin-bottom:8px}}
+@media(max-width:700px){
+html,body{overflow:visible;max-width:100%}main,.view-panel,.content-grid,.rank-panel,.detail-panel,.field{min-width:0;max-width:100%}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.field select{min-width:0}
+.table-wrap{overflow:visible}table,table.stroke-table{min-width:0;width:100%;display:block}
+table thead{display:none}table tbody{display:block}
+table tbody tr{display:grid;grid-template-columns:38px minmax(0,1fr) 64px;padding:10px 6px;border-bottom:1px solid var(--line);gap:6px}
+table tbody td{display:block;min-width:0;border:0;padding:2px;overflow-wrap:anywhere}
+table tbody td:nth-child(n+4){grid-column:1/-1}
+.event-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.event-list .event-link{white-space:normal;min-height:44px;flex-wrap:wrap}
+.team-row{grid-template-columns:minmax(0,1fr);gap:6px}.team-name{overflow-wrap:anywhere}
+.panel-head{flex-wrap:wrap}.relay-team summary{grid-template-columns:28px minmax(0,1fr) auto}
+}
 </style>`;
     return html.replace('</body>',relayStyles+rosterStyles+bridge+compactStyles+'</body>');
   }
