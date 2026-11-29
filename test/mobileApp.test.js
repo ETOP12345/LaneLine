@@ -31,3 +31,9 @@ test('phone refinement preserves touch targets, scroll lock and reduced motion',
   assert.match(css,/@media\(prefers-reduced-motion:reduce\).*phone-more\[open\]\{animation:none\}/);
   assert.match(read('index.html'),/data-phone-label="Rank"/);
 });
+
+test('light suggestion cards keep dark readable text and links in dark mode',()=>{
+  const css=read('mobile-app.css');
+  assert.match(css,/html\[data-theme=dark\] \.main \.suggestion-card :is\(h3,p,small,strong,\.section-label\)\{color:#173b59!important/);
+  assert.match(css,/html\[data-theme=dark\] \.main \.suggestion-card a\{color:#075ba3!important/);
+});

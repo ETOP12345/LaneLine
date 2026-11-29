@@ -24,6 +24,9 @@ html[data-theme=dark] .main table td{background:transparent!important}
 html[data-theme=dark] .phone-layout .standards-table td:first-child{background:#192c3c!important}
 html[data-theme=dark] .main svg text{fill:#c8deef!important}
 html[data-theme=dark] .main a{color:#8bceff!important}
+html[data-theme=dark] .main .suggestion-card{color:#173b59}
+html[data-theme=dark] .main .suggestion-card :is(h3,p,small,strong,.section-label){color:#173b59!important}
+html[data-theme=dark] .main .suggestion-card a{color:#075ba3!important;text-decoration:underline;text-underline-offset:3px}
 html[data-theme=dark] :is(.phone-nav,.phone-more-pages button,.appearance-controls,.app-layout-footer [role=group]){background:#192c3c!important;border-color:#344e63!important;color:#c8deef!important}
 html[data-theme=dark] :is(.phone-nav button,.appearance-controls button,.app-layout-footer button){color:#b9d8ed}
 html[data-theme=dark] :is(.phone-nav [aria-current=page],.phone-more [aria-current=page],.appearance-controls [aria-pressed=true],.app-layout-footer [data-layout][aria-pressed=true]){background:#284e69!important;color:#d2eeff!important}
