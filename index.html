@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="ui-media/app-icon-180.png">
+<link rel="apple-touch-icon" href="ui-media/app-icon-180.png?v=2">
+<script>try{const a=localStorage.getItem('laneline-appearance');document.documentElement.dataset.theme=a==='dark'||a!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}catch{}</script>
 <link rel="stylesheet" href="mobile-app.css">
 <script src="mobile-app.js" defer></script>
 <title>LaneLine — Swim Coaching</title>
@@ -1214,6 +1215,7 @@ loadVerifiedStandards();
 // Signed-in browser refreshes update the shared history cache separately.
 setInterval(refreshSeededSwimmersFromDataHubCache, 5 * 60 * 1000);
 window.addEventListener('focus', refreshSeededSwimmersFromDataHubCache);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshSeededSwimmersFromDataHubCache();});
 window.addEventListener('DOMContentLoaded',()=>showPage(viewPreferences.tab||'best'));
 // ─── PAGE NAV ─────────────────────────────────────────────
 function showPage(page) {
@@ -1761,6 +1763,7 @@ function renderBestTimes() {
           <td data-label="National"><span class="standard-pill ${['AA','AAA','AAAA'].includes(row.nationalStandard) ? 'top' : ''}">${row.nationalStandard}</span></td>
           <td data-label="Next achievement"><span class="time-val">${row.nextDrop}</span>${Number.isFinite(row.nextDropSeconds)&&row.nextDropSeconds>0?`<div class="race-track" title="${(row.nextDropSeconds/parseRaceTime(row.time)*100).toFixed(2)}% time drop needed"><span style="width:${Math.max(4,100-row.nextDropSeconds/parseRaceTime(row.time)*100)}%;background:#2484d8"></span></div><small>${(row.nextDropSeconds/parseRaceTime(row.time)*100).toFixed(2)}% drop</small>`:''}${renderAllTargetDrops(row,sw)}</td>
           <td data-label="Time cuts met"><div class="qual-list">${row.qualifies.map(q => `<span class="qual-chip">${escapeHtml(q)}</span>`).join('') || '—'}</div></td>
+          <td class="best-row-toggle"><button type="button" aria-label="Details for ${escapeHtml(row.event)}" aria-expanded="false" onclick="const expanded=this.closest('tr').classList.toggle('best-expanded');this.setAttribute('aria-expanded',String(expanded))" title="Meet and targets"><span aria-hidden="true">+</span></button></td>
         </tr>`).join('')}
       </tbody>
     </table></div>

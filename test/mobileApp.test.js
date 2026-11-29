@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 test('PWA manifest and assets support GitHub project subpaths',()=>{
   const manifest=JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');assert.equal(manifest.display,'standalone');
-  for(const icon of manifest.icons){const bytes=fs.readFileSync(path.join(__dirname,'..',icon.src));assert.equal(bytes.readUInt32BE(16),Number(icon.sizes.split('x')[0]));}
+  for(const icon of manifest.icons){const bytes=fs.readFileSync(path.join(__dirname,'..',icon.src.split('?')[0]));assert.equal(bytes.readUInt32BE(16),Number(icon.sizes.split('x')[0]));}
   assert.match(read('index.html'),/manifest.webmanifest/);
   for(const file of ['manifest.webmanifest','app-sw.js','mobile-app.js','mobile-app.css']){assert.ok(read('server.js').includes('"/'+file+'"'));assert.ok(read('.github/workflows/deploy-laneline.yml').includes(file));}
 });
@@ -16,4 +16,8 @@ test('mobile controls preserve page switching and user layout preference',()=>{
 });
 test('service worker excludes swimmer datasets and backend requests',()=>{
   const sw=read('app-sw.js');assert.match(sw,/allowed.has\(e.request.url\)/);assert.doesNotMatch(sw,/['"](?:datahub-history.json|swimmer-roster.json|\/api\/)/);assert.match(sw,/fetch\(e.request\)/);
+});
+test('appearance supports saved overrides and iPhone system changes',()=>{
+ const client=read('mobile-app.js');assert.match(client,/laneline-appearance/);assert.match(client,/prefers-color-scheme:dark/);assert.match(client,/systemAppearance.addEventListener\('change'/);assert.match(client,/visibilitychange/);assert.match(read('mobile-app.css'),/html\[data-theme=dark\]/);
+ assert.match(read('index.html'),/visibilitychange.*refreshSeededSwimmersFromDataHubCache/);
 });

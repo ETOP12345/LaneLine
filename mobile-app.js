@@ -1,6 +1,10 @@
 (function(){
   'use strict';
   const media=matchMedia('(max-width:760px)');
+  const systemAppearance=matchMedia('(prefers-color-scheme:dark)');
+  let appearance='system';
+  try{appearance=localStorage.getItem('laneline-appearance')||'system';}catch{}
+  if(!['system','light','dark'].includes(appearance))appearance='system';
   let preference='auto',installPrompt;
   try{preference=localStorage.getItem('laneline-layout')||'auto';}catch{}
   if(!['auto','phone','desktop'].includes(preference))preference='auto';
@@ -11,6 +15,18 @@
   const sheet=document.createElement('dialog');sheet.className='phone-more';sheet.setAttribute('aria-label','More pages');
   sheet.innerHTML='<header><h2>More</h2><button type="button" aria-label="Close more pages">&times;</button></header><div class="phone-more-pages"></div>';
   document.body.append(sheet,nav);
+  const appearanceMarkup='<div class="appearance-controls" role="group" aria-label="Appearance"><button type="button" data-appearance="system">System</button><button type="button" data-appearance="light">Light</button><button type="button" data-appearance="dark">Dark</button></div>';
+  footer.insertAdjacentHTML('beforeend',appearanceMarkup);
+  sheet.insertAdjacentHTML('beforeend',appearanceMarkup);
+  function applyAppearance(){
+    const dark=appearance==='dark'||appearance==='system'&&systemAppearance.matches;
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    document.documentElement.style.colorScheme=dark?'dark':'light';
+    document.querySelector('meta[name="theme-color"]').content=dark?'#101e2b':'#0b1f3a';
+    document.querySelectorAll('[data-appearance]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.appearance===appearance)));
+  }
+  document.querySelectorAll('[data-appearance]').forEach(b=>b.addEventListener('click',()=>{appearance=b.dataset.appearance;try{localStorage.setItem('laneline-appearance',appearance);}catch{}applyAppearance();}));
+  systemAppearance.addEventListener('change',applyAppearance);applyAppearance();
   function pageButton(page,label){
     const original=document.getElementById('ptab-'+page),button=document.createElement('button');
     button.type='button';button.dataset.page=page;button.title=label;
@@ -48,5 +64,7 @@
     if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;status.textContent=choice.outcome==='accepted'?'Installing LaneLine.':'';}
     else status.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu and choose Install app or Add to Home Screen.';
   });
-  if('serviceWorker' in navigator&&window.isSecureContext)window.addEventListener('load',()=>navigator.serviceWorker.register('./app-sw.js',{scope:'./'}).catch(()=>{}));
+  if('serviceWorker' in navigator&&window.isSecureContext)window.addEventListener('load',()=>navigator.serviceWorker.register('./app-sw.js',{scope:'./'}).then(registration=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')registration.update().catch(()=>{});});
+  }).catch(()=>{}));
 })();

@@ -1,4 +1,4 @@
-const CACHE='laneline-shell-v1';
+const CACHE='laneline-shell-v2';
 const ROOT=new URL('./',self.location.href);
 // Never cache APIs, credentials, videos, or swimmer datasets.
 const ASSETS=['','index.html','mobile-app.js','mobile-app.css','performance.css','ui-media/app-icon-192.png','ui-media/app-icon-512.png'];
