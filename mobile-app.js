@@ -46,6 +46,14 @@
     document.body.classList.toggle('desktop-layout',preference==='desktop');
     footer.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===preference)));
     if(!document.body.classList.contains('phone-layout')&&sheet.open)sheet.close();
+    const phone=document.body.classList.contains('phone-layout');
+    document.querySelectorAll('.phone-fold').forEach(fold=>{if(fold.dataset.phone!==String(phone)){fold.open=!phone;fold.dataset.phone=String(phone);}});
+  }
+  for(const [selector,label] of [['.growth-calendar','Race calendar'],['.growth-log','Race log'],['.growth-advice','Suggestions']]){
+    const section=document.querySelector(selector);if(!section)continue;
+    const fold=document.createElement('details');fold.className='phone-fold';
+    const summary=document.createElement('summary');summary.textContent=label;
+    section.before(fold);fold.append(summary,section);
   }
   footer.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{preference=b.dataset.layout;try{localStorage.setItem('laneline-layout',preference);}catch{}apply();}));
   media.addEventListener('change',apply);apply();

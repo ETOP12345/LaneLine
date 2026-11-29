@@ -75,3 +75,67 @@ html[data-theme=dark] .main :is(.meet-disclaimer,.meet-notice) p,html[data-theme
 .phone-layout .pb-spotlight h3{font-size:16px}
 .phone-layout .pb-spotlight .pb-copy p{font-size:11px;margin:2px 0}
 html[data-theme=dark] .main .pb-spotlight{background:#203b50!important}
+.phone-fold>summary{display:none}
+.phone-layout .phone-fold>summary{display:list-item;padding:14px 12px;font-weight:700;cursor:pointer;color:#1669a8;border-bottom:1px solid #cddfed}
+.phone-layout .phone-fold .card-section>.section-label{display:none}
+.phone-layout .main .insights-surface{padding:14px 12px!important}
+.phone-layout .main :is(.card-section,.video-surface){padding:12px!important}
+.phone-layout .main .section-label{margin-bottom:8px;font-size:11px}
+.phone-layout .main :is(h2,h3){margin-top:0;margin-bottom:10px}
+.phone-layout .main .field{min-width:0;margin-bottom:0}
+.phone-layout .main .field label{font-size:12px;margin-bottom:4px}
+.phone-layout .main :is(select,input:not([type=checkbox]),button.btn-secondary,button.btn-ghost){min-height:44px}
+.phone-layout .main .growth-toolbar{grid-template-columns:90px minmax(0,1fr)!important;gap:8px}
+.phone-layout .main .standards-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;padding:10px!important}
+.phone-layout .growth-photo{display:none}
+.phone-layout .athlete-heading{gap:10px;padding:10px 0;margin:6px 0}
+.phone-layout .athlete-portrait{width:44px;height:44px}
+.phone-layout .athlete-heading h2{font-size:20px}
+.phone-layout .athlete-heading p{font-size:12px;margin:3px 0}
+.phone-layout .growth-scoreboard{gap:8px;padding:10px 0;margin:0}
+.phone-layout .growth-scoreboard strong{font-size:20px}
+.phone-layout .growth-scoreboard span{font-size:10px}
+.phone-layout .chart-controls{gap:6px;flex-wrap:wrap;margin:6px 0}
+.phone-layout .growth-legend{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px 0;max-width:100%}
+.phone-layout .growth-event-button{flex-shrink:0;min-height:44px;padding:6px 9px;font-size:12px}
+.phone-layout .growth-note{font-size:11px;margin:6px 0}
+.phone-layout .strength-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.phone-layout .strength-grid .insight-row{padding:12px 0;min-width:0}
+.phone-layout .strength-grid h3,.phone-layout .strength-grid .event-link{font-size:13px}
+.phone-layout .strength-time{font-size:20px}
+.phone-layout .rank-pair{flex-wrap:wrap;gap:4px;margin:6px 0;font-size:11px}
+.phone-layout .signature-events{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.phone-layout .signature-event{padding:12px!important;min-width:0}
+.phone-layout .signature-event h3{font-size:14px}
+.phone-layout .signature-event strong{font-size:22px}
+.phone-layout .signature-event p{font-size:11px}
+.phone-layout .archetype-section{grid-template-columns:110px minmax(0,1fr)!important;gap:12px!important;padding:12px 0!important}
+.phone-layout .archetype-chart{width:110px!important;height:110px!important}
+.phone-layout .archetype-section h3{font-size:20px!important}
+.phone-layout .imx-heading{gap:10px;margin-bottom:12px}
+.phone-layout .imx-layout{gap:16px}
+.phone-layout .imx-layout>*{min-width:0;max-width:100%}
+.phone-layout .imx-score-button strong{font-size:30px}
+.phone-layout .imx-season-list{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
+.phone-layout .imx-season{flex:0 0 145px;grid-template-columns:1fr 48px;padding:8px}
+.phone-layout .imx-ranks{gap:6px}
+.phone-layout .imx-filters{gap:8px}
+.phone-layout .imx-program button{min-height:44px;padding:8px 12px}
+.phone-layout .profiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.phone-layout .profiles-grid .profile-card{padding:12px 8px;contain-intrinsic-size:auto 200px}
+.phone-layout .profile-card h3{font-size:15px}
+.phone-layout .profile-card .profile-avatar{width:42px;height:42px}
+.phone-layout .best-tools{gap:8px;padding:10px}
+.phone-layout .meet-option{padding:10px;margin:8px 0}
+.phone-layout .meet-option summary{gap:6px}
+.phone-layout .goal-actions{gap:6px;flex-wrap:wrap}
+.phone-layout .goal-actions select{width:100%;min-width:0}
+.phone-layout .training-tabs{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:6px}
+.phone-layout .training-tabs button{flex-shrink:0;min-height:44px;padding:8px 10px;font-size:12px}
+.phone-layout .training-panel{padding:10px!important}
+.phone-layout .training-game-heading{gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.phone-layout .standards-course-title{font-size:15px;margin-bottom:8px}
+.phone-layout .standards-table :is(th,td){padding:8px!important;font-size:12px}
+.phone-layout .video-heading{gap:8px;margin-bottom:12px}
+.phone-layout .video-layout form{gap:12px}
+html[data-theme=dark] .phone-fold>summary{color:#8bceff;border-color:#344e63}
