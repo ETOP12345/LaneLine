@@ -6,6 +6,14 @@
   const compactPool=env.innerWidth>0&&env.innerWidth<=760;
   const cameraZoom=1.5,laneCount=compactPool?6:18;
   const smoothstep=value=>value*value*(3-2*value);
+  function swimmerVisibility(x,y,copy,height){
+    let visibility=smoothstep(Math.max(0,Math.min(1,(height-110-y)/70)));
+    if(x>copy.left-30&&x<copy.right+30){
+      const distance=Math.max(copy.top-45-y,y-copy.bottom-45,0);
+      visibility*=smoothstep(Math.min(1,distance/65));
+    }
+    return visibility;
+  }
   function poolPresentation(progress,laneWidth){
     const wide=1-smoothstep(Math.max(0,Math.min(1,progress)));
     const bannerScale=Math.max(.65,Math.min(1.65,laneWidth/38));
@@ -127,17 +135,14 @@
         if(transform!==letter.lastTransform){letter.element.style.transform=transform;letter.lastTransform=transform;}
       }
     }
+    let swimmerExclusion=null;
     function swimmer(x,y,pose,stroke,seconds,index,presentation){
-      if(compactPool){
-        const copy=layer.querySelector('.pool-intro-copy').getBoundingClientRect();
-        const bounds=scene.getBoundingClientRect(),screenX=bounds.left+x*currentZoom,screenY=bounds.top+y*currentZoom;
-        if(screenX>copy.left-30&&screenX<copy.right+30&&screenY>copy.top-45&&screenY<copy.bottom+45)return;
-        if(screenY>height-150)return;
-      }
-      env.LaneLineMotion?.drawBannerSwimmer(ctx,{...pose,stroke,start:index*170,female:index%2===1,skin:['#f6cfa3','#c48d66','#8d5d46'][index%3],color:'#8cdcff',opacity:presentation.swimmerOpacity},x,y,seconds*1000,presentation.swimmerScale,pose.angle);
+      const visibility=swimmerExclusion?swimmerVisibility(swimmerExclusion.scene.left+x*currentZoom,swimmerExclusion.scene.top+y*currentZoom,swimmerExclusion.copy,height):1;
+      env.LaneLineMotion?.drawBannerSwimmer(ctx,{...pose,stroke,start:index*170,female:index%2===1,skin:['#f6cfa3','#c48d66','#8d5d46'][index%3],color:'#8cdcff',opacity:presentation.swimmerOpacity*visibility},x,y,seconds*1000,presentation.swimmerScale,pose.angle);
     }
     function draw(seconds){
       ctx.clearRect(0,0,width,height);
+      swimmerExclusion=compactPool?{copy:layer.querySelector('.pool-intro-copy').getBoundingClientRect(),scene:scene.getBoundingClientRect()}:null;
       const edge=width*.04,wall=42,lane=width*.92/laneCount;
       const presentation=poolPresentation(progress,lane);
       const top=wall+30,bottom=height-wall-30;
@@ -171,7 +176,7 @@
       }
       const halfView=active?height/2:bannerHeight/(2*cameraZoom),view={top:height/2-halfView,bottom:height/2+halfView};
       if(lowDensity&&swimmers.length<2+(Math.floor(seconds/7)%2)){
-        const index=swimmerNumber++,laneIndex=3+(index*5)%12;
+        const index=swimmerNumber++,laneIndex=compactPool?(index*5)%laneCount:3+(index*5)%12;
         swimmers.push({index,laneIndex,start:seconds,last:seconds,progress:0,cruising:true,up:index%2===0,from:view.top-35,to:view.bottom+35});
       }
       const remaining=[];
@@ -331,5 +336,5 @@
     if(env.scrollY!==0)env.scrollTo({top:0,behavior:'instant'});
     resize();visibility();
   }
-  return {init,lapPose,poolTransition,cameraAtProgress,snapDestination,fullLaneSwimmers,waterDrift,canvasScale,poolPresentation};
+  return {init,lapPose,poolTransition,cameraAtProgress,snapDestination,fullLaneSwimmers,waterDrift,canvasScale,poolPresentation,swimmerVisibility};
 });

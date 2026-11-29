@@ -1223,6 +1223,7 @@ function showPage(page) {
   const tabOrder=['best','growth','strengths','imx','goals','training','analysis','standards','zone','profiles'];
   if(!tabOrder.includes(page))return;
   if(page!=='training'){window.LaneLineReaction?.reset();window.LaneLineTraining?.reset();}
+  hideGrowthTooltip();
   rememberView({tab:page});
   const previous=tabOrder.find(p=>document.getElementById('ptab-'+p)?.classList.contains('active'));
   tabOrder.forEach(p => {
@@ -1886,7 +1887,8 @@ function drawStrokeDonut(type){
   schedule();
 }
 function personalGoalContext(index){
-  const sw=appState.swimmers.find(s=>s.id===document.getElementById('goals-swimmer').value);
+  const sw=selectedSwimmer();
+  if(!sw)return {sw:null,row:null};
   const rows=LaneLineInsights.strengths(sw,appState.swimmers,document.getElementById('goals-course').value,verifiedStandardsData);
   return {sw,row:rows[index]?.row};
 }
@@ -2371,6 +2373,8 @@ function attachGrowthChartInteractions(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
   const tooltip = growthTooltip();
+  hideGrowthTooltip();
+  container.onpointerleave=hideGrowthTooltip;
   container.querySelectorAll('[data-growth-tooltip]').forEach(el => {
     el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();el.click();}});
     el.addEventListener('mouseenter', event => {
@@ -2383,6 +2387,7 @@ function attachGrowthChartInteractions(containerId) {
       tooltip.style.display = 'none';
     });
     el.addEventListener('click', () => {
+      hideGrowthTooltip();
       if (containerId !== 'growth-main-chart') return;
       const selectedEvent = el.getAttribute('data-growth-event');
       const eventSelect = document.getElementById('growth-event');
@@ -2410,6 +2415,11 @@ function growthTooltip() {
     document.body.appendChild(tooltip);
   }
   return tooltip;
+}
+
+function hideGrowthTooltip(){
+  const tooltip=document.getElementById('growth-tooltip');
+  if(tooltip){tooltip.style.display='none';tooltip.textContent='';}
 }
 
 function moveGrowthTooltip(event, tooltip) {
