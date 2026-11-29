@@ -40,6 +40,7 @@ jobs:
           cp imx-imr-data.json _site/
           cp video-analysis-client.js _site/
           cp favorite-refresh.js _site/
+          cp manifest.webmanifest app-sw.js mobile-app.js mobile-app.css _site/
           if test -f datahub-refresh-status.json; then cp datahub-refresh-status.json _site/; fi
           cp western-zone-dashboard/index.html _site/western-zone-dashboard/
           cp -R western-zone-dashboard/data/. _site/western-zone-dashboard/data/

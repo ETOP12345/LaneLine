@@ -1,0 +1,52 @@
+(function(){
+  'use strict';
+  const media=matchMedia('(max-width:760px)');
+  let preference='auto',installPrompt;
+  try{preference=localStorage.getItem('laneline-layout')||'auto';}catch{}
+  if(!['auto','phone','desktop'].includes(preference))preference='auto';
+  const footer=document.createElement('footer');footer.className='app-layout-footer';
+  footer.innerHTML='<div role="group" aria-label="Page layout"><button data-layout="auto">Auto</button><button data-layout="phone">Phone</button><button data-layout="desktop">Desktop</button></div><button id="install-laneline" type="button">Install app</button><p id="app-install-status" role="status"></p>';
+  document.body.append(footer);
+  const nav=document.createElement('nav');nav.className='phone-nav';nav.setAttribute('aria-label','Phone navigation');
+  const sheet=document.createElement('dialog');sheet.className='phone-more';sheet.setAttribute('aria-label','More pages');
+  sheet.innerHTML='<header><h2>More</h2><button type="button" aria-label="Close more pages">&times;</button></header><div class="phone-more-pages"></div>';
+  document.body.append(sheet,nav);
+  function pageButton(page,label){
+    const original=document.getElementById('ptab-'+page),button=document.createElement('button');
+    button.type='button';button.dataset.page=page;button.title=label;
+    const icon=original?.querySelector('svg');if(icon)button.append(icon.cloneNode(true));
+    const text=document.createElement('span');text.textContent=label;button.append(text);
+    button.addEventListener('click',()=>{window.showPage(page);if(sheet.open)sheet.close();document.querySelector('.main')?.scrollIntoView({block:'start',behavior:'instant'});});return button;
+  }
+  for(const [page,label] of [['best','Times'],['growth','Growth'],['zone','Rankings'],['profiles','Swimmers']])nav.append(pageButton(page,label));
+  const more=document.createElement('button');more.type='button';more.className='phone-more-trigger';more.innerHTML='<span aria-hidden="true" class="more-dots">&bull;&bull;&bull;</span><span>More</span>';more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-expanded','false');
+  more.addEventListener('click',()=>{sheet.showModal();more.setAttribute('aria-expanded','true');});nav.append(more);
+  for(const [page,label] of [['strengths','Strengths'],['imx','IMX / IMR'],['goals','Goals'],['training','Tests / Training'],['analysis','Video analysis'],['standards','Time standards']])sheet.querySelector('.phone-more-pages').append(pageButton(page,label));
+  sheet.querySelector('header button').addEventListener('click',()=>sheet.close());
+  sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();}});
+  sheet.addEventListener('close',()=>{more.setAttribute('aria-expanded','false');more.focus();});
+  function apply(){
+    document.body.classList.toggle('phone-layout',preference==='phone'||preference==='auto'&&media.matches);
+    document.body.classList.toggle('desktop-layout',preference==='desktop');
+    footer.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===preference)));
+    if(!document.body.classList.contains('phone-layout')&&sheet.open)sheet.close();
+  }
+  footer.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{preference=b.dataset.layout;try{localStorage.setItem('laneline-layout',preference);}catch{}apply();}));
+  media.addEventListener('change',apply);apply();
+  function sync(page){
+    document.querySelectorAll('.phone-nav [data-page],.phone-more [data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    const extra=!['best','growth','zone','profiles'].includes(page);if(extra)more.setAttribute('aria-current','page');else more.removeAttribute('aria-current');
+  }
+  window.addEventListener('laneline:page',e=>sync(e.detail));
+  sync(document.querySelector('.page-tab.active')?.id.replace('ptab-','')||'best');
+  const install=footer.querySelector('#install-laneline'),status=footer.querySelector('#app-install-status');
+  function installed(){return matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;}
+  install.hidden=installed();
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;install.hidden=false;});
+  window.addEventListener('appinstalled',()=>{install.hidden=true;installPrompt=null;status.textContent='LaneLine installed.';});
+  install.addEventListener('click',async()=>{
+    if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;status.textContent=choice.outcome==='accepted'?'Installing LaneLine.':'';}
+    else status.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu and choose Install app or Add to Home Screen.';
+  });
+  if('serviceWorker' in navigator&&window.isSecureContext)window.addEventListener('load',()=>navigator.serviceWorker.register('./app-sw.js',{scope:'./'}).catch(()=>{}));
+})();

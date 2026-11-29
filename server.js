@@ -18,6 +18,13 @@ const handleVideoAnalysis = createVideoAnalysisRouter();
 const compressedPublicFiles=new Map();
 
 const publicFiles = {
+  "/manifest.webmanifest": {path:path.join(__dirname,"manifest.webmanifest"),type:"application/manifest+json"},
+  "/app-sw.js": {path:path.join(__dirname,"app-sw.js"),type:"text/javascript; charset=utf-8"},
+  "/mobile-app.js": {path:path.join(__dirname,"mobile-app.js"),type:"text/javascript; charset=utf-8"},
+  "/mobile-app.css": {path:path.join(__dirname,"mobile-app.css"),type:"text/css; charset=utf-8"},
+  "/ui-media/app-icon-180.png": {path:path.join(__dirname,"ui-media/app-icon-180.png"),type:"image/png"},
+  "/ui-media/app-icon-192.png": {path:path.join(__dirname,"ui-media/app-icon-192.png"),type:"image/png"},
+  "/ui-media/app-icon-512.png": {path:path.join(__dirname,"ui-media/app-icon-512.png"),type:"image/png"},
   "/favorite-refresh.js": { path:path.join(__dirname,"favorite-refresh.js"), type:"text/javascript; charset=utf-8" },
   "/video-analysis-client.js": { path:path.join(__dirname,"video-analysis-client.js"), type:"text/javascript; charset=utf-8" },
   "/imx-imr-data.json": { path:path.join(__dirname,"imx-imr-data.json"), type:"application/json; charset=utf-8" },

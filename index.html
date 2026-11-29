@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ui-media/app-icon-180.png">
+<link rel="stylesheet" href="mobile-app.css">
+<script src="mobile-app.js" defer></script>
 <title>LaneLine — Swim Coaching</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1238,6 +1245,7 @@ function showPage(page) {
   LaneLineMotion.updateTab();
   if(previous!==page)LaneLineMotion.enter(document.getElementById(page+'-page'),tabOrder.indexOf(page)>=tabOrder.indexOf(previous)?1:-1);
   animatePerformanceView(document.getElementById(page+'-page'));
+  window.dispatchEvent(new CustomEvent('laneline:page',{detail:page}));
 }
 
 function animatePerformanceView(root){
