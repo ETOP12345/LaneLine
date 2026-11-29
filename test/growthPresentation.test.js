@@ -23,7 +23,8 @@ test('stroke donut spins from pointer input, supports keyboard and stops for red
   const preference={matches:false,addEventListener:(name,fn)=>{change=fn;},removeEventListener(){}};
   const ctx=new Proxy({arc(...args){arcs.push(args);}},{get:(target,key)=>target[key]||(()=>{})});
   const canvas={isConnected:true,getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:460,height:460}),setAttribute(){},addEventListener:(name,fn)=>events[name]=fn};
-  const context=vm.createContext({document:{getElementById:()=>canvas},performance:{now:()=>0},matchMedia:()=>preference,requestAnimationFrame:fn=>{queued.set(++next,fn);return next;},cancelAnimationFrame:id=>queued.delete(id)});
+  const themeEvents={};
+  const context=vm.createContext({window:{addEventListener:(name,fn)=>themeEvents[name]=fn,removeEventListener:name=>delete themeEvents[name]},document:{documentElement:{dataset:{theme:'light'}},getElementById:()=>canvas},performance:{now:()=>0},matchMedia:()=>preference,requestAnimationFrame:fn=>{queued.set(++next,fn);return next;},cancelAnimationFrame:id=>queued.delete(id)});
   vm.runInContext(html.slice(html.indexOf('function drawStrokeDonut('),html.indexOf('function personalGoalContext(')),context);
   const flush=now=>{const tasks=[...queued.values()];queued.clear();tasks.forEach(fn=>fn(now));};
   context.drawStrokeDonut({groups:[{share:1,color:'blue'}]});flush(650);
@@ -34,5 +35,7 @@ test('stroke donut spins from pointer input, supports keyboard and stops for red
   let prevented=false;events.keydown({key:'ArrowRight',preventDefault(){prevented=true;}});assert.ok(prevented);
   preference.matches=true;change();flush(720);assert.equal(queued.size,0);
   events.pointermove({clientX:0,clientY:230,pointerType:'mouse'});assert.equal(queued.size,0);
+  context.document.documentElement.dataset.theme='dark';themeEvents['laneline:appearance']();flush(750);assert.equal(ctx.fillStyle,'#d2e5f3');
   context.drawStrokeDonut.cleanup();
+  assert.equal(themeEvents['laneline:appearance'],undefined);
 });

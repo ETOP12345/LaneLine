@@ -85,6 +85,11 @@
 function pill(e){return '<button class="pill event-link" data-event="'+esc(e.event)+'" title="'+esc(e.event+' #'+e.rank+' · '+e.swim.time+' · '+fmtDate(e.swim.date)+' · '+(e.swim.meet||'Meet unavailable'))+'"><span>'+esc(e.event)+'</span><strong>#'+e.rank+'</strong><span>'+esc(e.swim.time)+'</span></button>'}
 function statusClass(s){return s==='Top 12'?'selected':s==='Top 14'?'alternate':'outside'}
 function reportHeight(){parent.postMessage({type:'laneline-ranking-height',height:Math.ceil(document.body.getBoundingClientRect().height)},location.origin)}
+window.addEventListener('message',event=>{
+  if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='laneline-appearance'||!['light','dark'].includes(event.data.theme))return;
+  document.documentElement.dataset.theme=event.data.theme;
+  document.documentElement.style.colorScheme=event.data.theme;
+});
 const fullRankingTable=renderTable;
 let rankingPage=0,rankingPageKey='';
 renderTable=function(rows){
@@ -196,6 +201,27 @@ table tbody td:nth-child(n+4){grid-column:1/-1}
 .ranking-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}.ranking-pager[hidden]{display:none}.ranking-pager button,.ranking-expand{min-height:44px;border:1px solid #aacde9;border-radius:6px;padding:6px 10px;background:#e9f3ff;color:#175eae;cursor:pointer}.ranking-pager button:disabled{opacity:.45}.ranking-expand{display:block;margin-top:6px;font-size:11px}
 @media(max-width:700px){#rankingBody .rank-change{display:none}#rankingBody .ranking-expanded .rank-change{display:block;font-size:9px;overflow-wrap:normal}#rankingBody td:first-child{white-space:nowrap}}
 @media(max-width:700px){#rankingBody tr:not(.ranking-expanded) td:nth-child(n+4){display:none}#rankingBody tr{grid-template-columns:28px minmax(0,1fr) minmax(65px,.6fr)}#rankingBody tr td:nth-child(3){font-size:11px}#rankingBody tr.ranking-expanded td:nth-child(4)::before{content:'Top-six rank total: ';font-weight:600}.ranking-expanded td:nth-child(6)::before{content:'Tie-break cuts: ';font-weight:600}}
+:root{--muted:#52657a}
+th,.label,.eyebrow,.rank-change,.pill{font-size:11px}
+html[data-theme=dark]{--ink:#dfedf7;--muted:#b0c7da;--line:#365166;--paper:#192d3e;--band:#20394c;--blue:#91c9ff;--green:#8adbc4;--gold:#f0d18b;--red:#ffb4b4;color-scheme:dark}
+html[data-theme=dark] body{background:#101f2c}
+html[data-theme=dark] :is(.controls,th,.metric,.panel-head button){background:var(--band);color:var(--ink)}
+html[data-theme=dark] .field select{background:#142737;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.ranking-event-nav button,.event-list .event-link,.ranking-pager button,.ranking-expand){background:#203e57;color:#b9ddff;border-color:#456e90}
+html[data-theme=dark] .event-list .event-link strong{color:#c7e7ff}
+html[data-theme=dark] :is(tbody tr:hover,.team-row:hover,.mini-row:hover){background:#234459}
+html[data-theme=dark] tbody tr.selected-row{background:#204651}
+html[data-theme=dark] .disclaimer{background:#3b3323;border-color:#7b683d;color:#f2ddad}
+html[data-theme=dark] .disclaimer strong{color:#ffe5a7}
+html[data-theme=dark] .relay-team{background:var(--paper);border-color:var(--line)}
+html[data-theme=dark] .relay-team summary{background:#20394c;color:var(--ink)}
+html[data-theme=dark] .relay-team summary:hover{background:#294b64}
+html[data-theme=dark] :is(.relay-roster>span,.relay-roster b,.relay-place,.stroke-time){color:#b3d9f5}
+html[data-theme=dark] .team-line-chart>rect{fill:var(--paper)}
+html[data-theme=dark] .chart-grid{stroke:#365166}
+html[data-theme=dark] .ranking-event-nav button[aria-pressed=true]{background:#24689c;color:white}
+html[data-theme=dark] :is(.rules-panel summary,.team-count){color:#a6d7ff}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] select:focus-visible{outline:2px solid #9cd7ff;outline-offset:2px}
 </style>`;
     return html.replace('</body>',relayStyles+rosterStyles+bridge+compactStyles+'</body>');
   }

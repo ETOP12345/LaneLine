@@ -1860,7 +1860,8 @@ function drawStrokeDonut(type){
   const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
   const preferenceChanged=()=>{if(preference.matches){velocity=0;previousAngle=null;}schedule();};
   preference.addEventListener('change',preferenceChanged);
-  drawStrokeDonut.cleanup=()=>{stop();preference.removeEventListener('change',preferenceChanged);};
+  window.addEventListener('laneline:appearance',schedule);
+  drawStrokeDonut.cleanup=()=>{stop();preference.removeEventListener('change',preferenceChanged);window.removeEventListener('laneline:appearance',schedule);};
   canvas.addEventListener('pointermove',event=>{
     if(preference.matches||event.pointerType==='touch')return;
     const bounds=canvas.getBoundingClientRect();
@@ -1881,7 +1882,7 @@ function drawStrokeDonut(type){
     ctx.beginPath();ctx.strokeStyle='#eef1f5';ctx.arc(230,230,175,0,Math.PI*2);ctx.stroke();
     let angle=-Math.PI/2+rotation;
     for(const g of type.groups){if(!g.share)continue;const length=g.share*Math.PI*2*ease;ctx.beginPath();ctx.strokeStyle=g.color;ctx.arc(230,230,175,angle+0.012,angle+Math.max(0.012,length-0.012));ctx.stroke();angle+=length;}
-    ctx.fillStyle='#0B1F3A';ctx.font='500 26px "DM Sans", sans-serif';ctx.textAlign='center';ctx.fillText('STROKE',230,225);ctx.fillText('STRENGTH',230,259);
+    ctx.fillStyle=document.documentElement.dataset.theme==='dark'?'#d2e5f3':'#0B1F3A';ctx.font='500 26px "DM Sans", sans-serif';ctx.textAlign='center';ctx.fillText('STROKE',230,225);ctx.fillText('STRENGTH',230,259);
     if(progress<1||(!preference.matches&&Math.abs(velocity)>.0005))schedule();
   }
   schedule();

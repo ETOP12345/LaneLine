@@ -5,6 +5,20 @@ const path=require('node:path');
 const vm=require('node:vm');
 const D=require('../rankings-dashboard');
 const standards=require('../time-standards.json');
+
+test('embedded rankings accepts theme changes only from its same-origin parent',()=>{
+  const html=D.shell(fs.readFileSync(path.join(__dirname,'../western-zone-dashboard/index.html'),'utf8'));
+  const start=html.indexOf("window.addEventListener('message',event=>{");
+  const end=html.indexOf('\n});',start)+4;
+  let listener;const parent={},location={origin:'http://localhost:5180'},document={documentElement:{dataset:{},style:{}}};
+  vm.runInNewContext(html.slice(start,end),{window:{addEventListener:(type,fn)=>listener=fn},parent,location,document});
+  const send=(theme,source=parent,origin=location.origin)=>listener({source,origin,data:{type:'laneline-appearance',theme}});
+  send('dark');assert.equal(document.documentElement.dataset.theme,'dark');
+  send('light',{},location.origin);assert.equal(document.documentElement.dataset.theme,'dark');
+  send('light',parent,'https://untrusted.example');assert.equal(document.documentElement.dataset.theme,'dark');
+  send('invalid');assert.equal(document.documentElement.dataset.theme,'dark');
+  send('light');assert.equal(document.documentElement.style.colorScheme,'light');
+});
 test('rankings reuses the original dashboard UI without old Zone data or selection rules',()=>{
   const html=D.shell(fs.readFileSync(path.join(__dirname,'../western-zone-dashboard/index.html'),'utf8'));
   for(const id of ['rankingBody','detailBody','teamsView','teamTrendChart','strongTypeChart','rankingCourse','relaysTab','relayDivision','relayEvent','relayResults'])assert.ok(html.includes('id="'+id+'"'),id);

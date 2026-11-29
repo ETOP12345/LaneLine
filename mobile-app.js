@@ -24,7 +24,17 @@
     document.documentElement.style.colorScheme=dark?'dark':'light';
     document.querySelector('meta[name="theme-color"]').content=dark?'#101e2b':'#0b1f3a';
     document.querySelectorAll('[data-appearance]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.appearance===appearance)));
+    publishAppearance();
   }
+  function publishAppearance(){
+    const theme=document.documentElement.dataset.theme;
+    document.getElementById('ranking-dashboard-frame')?.contentWindow?.postMessage({type:'laneline-appearance',theme},location.origin);
+    window.dispatchEvent(new CustomEvent('laneline:appearance',{detail:theme}));
+  }
+  window.addEventListener('message',event=>{
+    const frame=document.getElementById('ranking-dashboard-frame');
+    if(event.origin===location.origin&&event.source===frame?.contentWindow&&event.data?.type==='laneline-ranking-ready')publishAppearance();
+  });
   document.querySelectorAll('[data-appearance]').forEach(b=>b.addEventListener('click',()=>{appearance=b.dataset.appearance;try{localStorage.setItem('laneline-appearance',appearance);}catch{}applyAppearance();}));
   systemAppearance.addEventListener('change',applyAppearance);applyAppearance();
   function pageButton(page,label){
