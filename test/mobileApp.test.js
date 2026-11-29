@@ -21,3 +21,13 @@ test('appearance supports saved overrides and iPhone system changes',()=>{
  const client=read('mobile-app.js');assert.match(client,/laneline-appearance/);assert.match(client,/prefers-color-scheme:dark/);assert.match(client,/systemAppearance.addEventListener\('change'/);assert.match(client,/visibilitychange/);assert.match(read('mobile-app.css'),/html\[data-theme=dark\]/);
  assert.match(read('index.html'),/visibilitychange.*refreshSeededSwimmersFromDataHubCache/);
 });
+
+test('phone refinement preserves touch targets, scroll lock and reduced motion',()=>{
+  const client=read('mobile-app.js'),css=read('mobile-app.css');
+  assert.match(client,/classList.add\('phone-sheet-open'\)/);
+  assert.match(client,/classList.remove\('phone-sheet-open'\)/);
+  assert.match(css,/width:44px;height:44px/);
+  assert.match(css,/phone-sheet-enter/);
+  assert.match(css,/@media\(prefers-reduced-motion:reduce\).*phone-more\[open\]\{animation:none\}/);
+  assert.match(read('index.html'),/data-phone-label="Rank"/);
+});

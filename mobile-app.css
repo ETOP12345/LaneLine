@@ -217,3 +217,45 @@ html[data-theme=dark] .phone-fold>summary{color:#8bceff;border-color:#344e63}
 .phone-layout .growth-overview .chart-controls>label{display:none}
 .phone-layout .growth-overview .chart-controls select{width:100%;min-width:0;font-size:13px!important}
 .phone-layout .growth-overview .chart-controls button{font-size:11px;padding:6px}
+
+/* Compact reading rhythm and predictable touch feedback. */
+:root{--phone-press-duration:100ms;--phone-sheet-duration:180ms;--phone-ease-out:cubic-bezier(.16,1,.3,1)}
+.main ::selection{background:#bce9f6;color:#0b3155}
+.main :is(input,textarea){caret-color:#1576bf}
+.phone-layout .main .best-table>thead{display:block;position:static;background:#edf6fd}
+.phone-layout .main .best-table>thead>tr{display:grid;grid-template-columns:minmax(0,1fr) 60px 28px 36px 44px;gap:3px}
+.phone-layout .main .best-table>thead th{display:block!important;width:auto;font-size:0;padding:8px 2px;background:transparent!important;color:#365a76!important;line-height:1.2;text-transform:none}
+.phone-layout .main .best-table>thead th::after{content:attr(data-phone-label);font:600 10px 'DM Sans',sans-serif}
+.phone-layout .main .best-table>thead th:nth-child(n+5){display:none!important}
+.phone-layout .main .best-table>tbody>tr{grid-template-columns:minmax(0,1fr) 60px 28px 36px 44px;min-height:48px;line-height:1.35;padding:2px 0}
+.phone-layout .main .best-table .best-row-toggle button{width:44px;height:44px;border-radius:6px;font-size:20px;touch-action:manipulation;scroll-margin-block:80px}
+.phone-layout .main .best-table .event-link{display:flex;align-items:center;min-height:44px;line-height:1.25;font-size:12px;touch-action:manipulation}
+.phone-layout .main .best-table .standard-pill{font-weight:700;line-height:1.25;letter-spacing:0}
+.phone-layout .main .best-table .best-expanded{background:#e6f2fd}
+.phone-layout .main :is(.best-row-toggle button,.btn-secondary,.btn-ghost,.pb-celebrate){transition:background-color 140ms,color 140ms,transform var(--phone-press-duration) var(--phone-ease-out);touch-action:manipulation}
+.phone-layout .main :is(.best-row-toggle button,.btn-secondary,.btn-ghost,.pb-celebrate):active{transform:scale(.97);transition-duration:60ms}
+.phone-layout .best-row-toggle button:hover{background:#dcefff}
+.phone-layout .best-row-toggle button:focus-visible{outline:2px solid #167dc3;outline-offset:-3px}
+.phone-layout .phone-nav [aria-current=page]{background:#dceefa;color:#075d9d}
+.phone-layout .phone-nav button{transition:background-color 140ms,transform var(--phone-press-duration) var(--phone-ease-out)}
+.phone-layout .phone-nav button:active{transform:scale(.97);transition-duration:60ms}
+.phone-layout.phone-sheet-open{overflow:hidden}
+.phone-more{overscroll-behavior:contain}
+.phone-more header{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #d6e5f1}
+.phone-more header h2{font-size:20px;font-weight:700}
+.phone-more-pages{gap:6px}
+.phone-more-pages button{min-height:52px;padding:10px;border-color:transparent;background:rgba(255,255,255,.65);gap:10px;transition:background-color 140ms,transform var(--phone-press-duration) var(--phone-ease-out);touch-action:manipulation}
+.phone-more-pages button:active{transform:scale(.98);background:#d8ebfa}
+.phone-appearance-label{font-size:12px;font-weight:600;color:#456680;margin:18px 0 8px}
+.phone-more .appearance-controls{margin-top:0}
+.appearance-controls{width:100%}
+.phone-more .appearance-controls button{flex:1}
+.phone-more[open]{animation:phone-sheet-enter var(--phone-sheet-duration) var(--phone-ease-out) both}
+@keyframes phone-sheet-enter{from{opacity:.7;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+html[data-theme=dark] .phone-layout .main .best-table>thead{background:#172d40}
+html[data-theme=dark] .phone-layout .main .best-table>thead th{color:#b6d4e9!important}
+html[data-theme=dark] .phone-more header{border-color:#344e63}
+html[data-theme=dark] .phone-appearance-label{color:#afc8dc}
+html[data-theme=dark] .phone-layout .best-row-toggle button:hover{background:#284a63}
+@media(prefers-reduced-motion:reduce){.phone-more[open]{animation:none}.phone-layout :is(.phone-nav button,.phone-more-pages button,.best-row-toggle button,.btn-secondary,.btn-ghost,.pb-celebrate){transition:none!important;transform:none!important}}
+@media(max-width:360px){.phone-layout .main .best-table .event-link{font-size:10px}}

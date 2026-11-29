@@ -1756,7 +1756,7 @@ function renderBestTimes() {
       <div class="best-summary-card"><div class="label">Top nat. standard</div><div class="value">${verifiedStandardsData ? rows[0]?.nationalStandard || 'NT' : '—'}</div></div>
     </div>
     <div class="table-scroll"><table class="times-table best-table">
-      <thead><tr><th>Event</th><th>Best</th><th>Peer rank</th><th>National</th><th>Next achievement</th><th>Time cuts met</th></tr></thead>
+      <thead><tr><th data-phone-label="Event">Event</th><th data-phone-label="Best">Best</th><th data-phone-label="Rank">Peer rank</th><th data-phone-label="Level">National</th><th>Next achievement</th><th>Time cuts met</th></tr></thead>
       <tbody>
         ${rows.map(row => `<tr>
           <td><button class="event-link" onclick="openEventGrowth('${escapeHtml(row.event)}')">${escapeHtml(row.event)}</button><span class="event-meet">${escapeHtml(row.meet || '')}${row.date ? ' · '+escapeHtml(row.date) : ''}</span></td>

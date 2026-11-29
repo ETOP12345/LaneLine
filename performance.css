@@ -588,3 +588,65 @@ span.time-val{display:inline-block;max-width:100%}
 @media(max-width:500px){.imx-season-list{grid-template-columns:1fr}.imx-ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.imx-heading{gap:12px}.imx-filters{gap:12px}}
 .video-surface{padding:24px;background:#fff;min-width:0}.video-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.video-heading h2{font-size:24px;margin:6px 0}.video-heading>span{font-size:13px;color:#316f9c}.video-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);align-items:start;gap:28px}.video-layout:not(:has(video:not([hidden]))){grid-template-columns:1fr}.video-layout video{width:100%;max-height:500px;aspect-ratio:16/9;background:#102d46;object-fit:contain;border-radius:8px}.video-layout form{display:grid;gap:18px;max-width:700px}.video-consent{display:flex;align-items:start;gap:8px;font-size:13px;color:#456581;line-height:1.6}.video-consent input{margin-top:5px;flex-shrink:0}.video-actions,.video-access-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.video-access-form{margin-bottom:24px}.video-access-form .field{max-width:300px}.video-response{border-top:2px solid #73bde5;padding-top:24px;margin-top:24px;max-width:1000px}.video-response h3{font-size:18px;margin-bottom:16px}#video-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:15px}#video-status{font-size:13px;color:#406680;margin-top:18px}#video-status.is-error{color:#b52645}@media(max-width:760px){.video-layout{grid-template-columns:1fr}.video-surface{padding:18px}.video-heading{align-items:start;flex-direction:column}}
 .video-layout>*{min-width:0}.video-layout form{width:100%}.video-layout input,.video-layout textarea,.video-access-form input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.video-consent input{width:auto;max-width:none}
+
+@media(min-width:900px){
+  body:not(.phone-layout) .main{max-width:1760px;padding-inline:28px;scroll-margin-top:108px}
+  body:not(.phone-layout) .main :is(.card-section,.insights-surface){padding:20px 24px}
+  body:not(.phone-layout) .page-tab{min-height:44px;font-size:12px}
+  body:not(.phone-layout) .main :is(button,input,select,textarea):focus-visible{outline:2px solid #2385c9;outline-offset:3px}
+  body:not(.phone-layout) .main :is(.btn-secondary,.btn-ghost,.course-toggle button){transition:background-color 140ms,color 140ms,transform 100ms cubic-bezier(.16,1,.3,1)}
+  body:not(.phone-layout) .main :is(.btn-secondary,.btn-ghost,.course-toggle button):active{transform:scale(.98)}
+  body:not(.phone-layout) #best-page>.card>.card-section:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:6px;align-items:center;padding-block:16px}
+  body:not(.phone-layout) #best-page>.card>.card-section:first-child>.section-label{grid-column:1;font-size:16px;margin:0}
+  body:not(.phone-layout) #swimmer-refresh-status{grid-column:1;font-size:11px!important}
+  body:not(.phone-layout) #best-page .best-tools{grid-column:2;grid-row:1/span 2;display:flex;align-items:end;gap:10px}
+  body:not(.phone-layout) #best-page .cuts-explainer{grid-column:1;margin:0;padding:6px 10px;max-width:760px;background:transparent}
+  body:not(.phone-layout) #best-page>.card>.card-section:first-child>label{grid-column:2;grid-row:3;justify-self:end;margin:0!important}
+  body:not(.phone-layout) #best-results-section .athlete-heading{padding:0 0 14px;margin-bottom:12px;gap:14px}
+  body:not(.phone-layout) #best-results-section .athlete-portrait{width:56px;height:56px}
+  body:not(.phone-layout) #best-results-section .athlete-heading h2{font-size:25px}
+  body:not(.phone-layout) #best-page .best-summary{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+  body:not(.phone-layout) #best-page .best-summary-card:first-child{display:none}
+  body:not(.phone-layout) #best-page .best-summary-card .label::after{display:none}
+  body:not(.phone-layout) #best-page .best-summary-card{padding:10px 16px}
+  body:not(.phone-layout) #best-page .best-summary-card .value{font-size:22px}
+  body:not(.phone-layout) #best-results-section .pb-spotlight{padding:12px 16px;gap:12px;margin:12px 0 16px}
+  body:not(.phone-layout) #best-results-section .pb-copy h3{font-size:21px;margin:4px 0}
+  body:not(.phone-layout) .main .best-table{table-layout:fixed}
+  body:not(.phone-layout) .main .best-table th{font-size:11px;padding:11px 12px}
+  body:not(.phone-layout) .main .best-table th:nth-child(1){width:27%}
+  body:not(.phone-layout) .main .best-table th:nth-child(2){width:10%}
+  body:not(.phone-layout) .main .best-table th:nth-child(3){width:12%}
+  body:not(.phone-layout) .main .best-table th:nth-child(4){width:9%}
+  body:not(.phone-layout) .main .best-table th:nth-child(5){width:25%}
+  body:not(.phone-layout) .main .best-table th:nth-child(6){width:17%}
+  body:not(.phone-layout) .main .best-table>tbody>tr>td{padding:12px;line-height:1.4;vertical-align:middle}
+  body:not(.phone-layout) .main .best-table .event-link{font-size:14px;line-height:1.4}
+  body:not(.phone-layout) .main .best-table .event-meet{font-size:11px;max-width:42ch;line-height:1.5}
+  body:not(.phone-layout) .main .best-table .time-val{font-size:17px}
+  body:not(.phone-layout) .main .best-table .peer-rank{font-size:18px}
+  body:not(.phone-layout) .main .best-table .all-targets .time-val{font-size:12px}
+  body:not(.phone-layout) #growth-page>.card>.card-section:first-child{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:28px;row-gap:10px;align-items:center}
+  body:not(.phone-layout) #growth-page>.card>.card-section:first-child>.section-label{grid-column:1;margin:0}
+  body:not(.phone-layout) .growth-photo{grid-column:2;grid-row:1/span 3;width:260px;height:150px;margin:0;object-position:center}
+  body:not(.phone-layout) #growth-athlete-heading{grid-column:1;min-width:0}
+  body:not(.phone-layout) #growth-athlete-heading .athlete-heading{border:0;padding:0;margin:0}
+  body:not(.phone-layout) #growth-athlete-heading .athlete-portrait{width:56px;height:56px}
+  body:not(.phone-layout) #growth-athlete-heading h2{font-size:25px}
+  body:not(.phone-layout) #growth-athlete-heading .pb-spotlight{display:none}
+  body:not(.phone-layout) .growth-toolbar{grid-column:1;grid-template-columns:130px minmax(200px,360px);gap:12px;margin:0}
+  body:not(.phone-layout) .growth-overview>.section-label{font-size:16px}
+  body:not(.phone-layout) #goals-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}
+  body:not(.phone-layout) #goals-results>.insight-meta,body:not(.phone-layout) #goals-results>.meet-planner{grid-column:1/-1}
+  body:not(.phone-layout) #goals-results>.insight-row{padding:18px 0;border-bottom:1px solid #d5e5f1;min-width:0}
+  body:not(.phone-layout) #goals-results .insight-heading{gap:16px}
+  body:not(.phone-layout) #goals-results .insight-heading h3{font-size:16px}
+  body:not(.phone-layout) #goals-results .insight-heading>strong{font-size:20px;white-space:nowrap}
+  body:not(.phone-layout) .goal-actions{display:flex;gap:10px}
+  body:not(.phone-layout) .goal-actions select{min-width:0;flex:1}
+  body:not(.phone-layout) .goal-actions button{flex-shrink:0;white-space:nowrap}
+  body:not(.phone-layout) .standards-toolbar{gap:16px;align-items:end}
+  body:not(.phone-layout) .imx-heading{padding-bottom:16px;border-bottom:1px solid #d5e5f1}
+}
+@media(min-width:1600px){body:not(.phone-layout) .profiles-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body:not(.phone-layout) .main :is(.btn-secondary,.btn-ghost,.course-toggle button){transition:none;transform:none}}

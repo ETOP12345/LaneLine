@@ -3,15 +3,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {lapPose,poolTransition,cameraAtProgress,snapDestination,fullLaneSwimmers,poolPresentation}=require('../pool-intro')({});
-test('mobile swimmers fade gradually around text and entry controls',()=>{
-  const {swimmerVisibility}=require('../pool-intro')({innerWidth:390});
-  const copy={left:20,right:370,top:300,bottom:500};
-  assert.equal(swimmerVisibility(150,350,copy,844),0);
-  assert.equal(swimmerVisibility(150,150,copy,844),1);
-  const fades=[550,565,580,595,610].map(y=>swimmerVisibility(150,y,copy,844));
-  assert.ok(fades.every((value,i)=>i===0||value>fades[i-1]));
-  assert.ok(swimmerVisibility(150,700,copy,844)>0);
-  assert.equal(swimmerVisibility(150,740,copy,844),0);
+test('swimmers remain visible beneath the separate foreground text layer',()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../pool-intro.js'),'utf8');
+  const draw=source.slice(source.indexOf('function swimmer('),source.indexOf('function draw('));
+  assert.match(draw,/opacity:presentation.swimmerOpacity}/);
+  assert.doesNotMatch(draw,/getBoundingClientRect|visibility|Exclusion/);
+  const css=fs.readFileSync(path.join(__dirname,'../performance.css'),'utf8');
+  assert.match(css,/\.pool-intro-copy,\.pool-intro-enter\{z-index:2\}/);
 });
 test('phone intro uses six lanes with one swimmer per lane',()=>{
   const mobile=require('../pool-intro')({innerWidth:390}).fullLaneSwimmers();

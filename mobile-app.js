@@ -17,7 +17,7 @@
   document.body.append(sheet,nav);
   const appearanceMarkup='<div class="appearance-controls" role="group" aria-label="Appearance"><button type="button" data-appearance="system">System</button><button type="button" data-appearance="light">Light</button><button type="button" data-appearance="dark">Dark</button></div>';
   footer.insertAdjacentHTML('beforeend',appearanceMarkup);
-  sheet.insertAdjacentHTML('beforeend',appearanceMarkup);
+  sheet.insertAdjacentHTML('beforeend','<h3 class="phone-appearance-label">Appearance</h3>'+appearanceMarkup);
   function applyAppearance(){
     const dark=appearance==='dark'||appearance==='system'&&systemAppearance.matches;
     document.documentElement.dataset.theme=dark?'dark':'light';
@@ -36,11 +36,11 @@
   }
   for(const [page,label] of [['best','Times'],['growth','Growth'],['zone','Rankings'],['profiles','Swimmers']])nav.append(pageButton(page,label));
   const more=document.createElement('button');more.type='button';more.className='phone-more-trigger';more.innerHTML='<span aria-hidden="true" class="more-dots">&bull;&bull;&bull;</span><span>More</span>';more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-expanded','false');
-  more.addEventListener('click',()=>{sheet.showModal();more.setAttribute('aria-expanded','true');});nav.append(more);
+  more.addEventListener('click',()=>{sheet.showModal();document.body.classList.add('phone-sheet-open');more.setAttribute('aria-expanded','true');});nav.append(more);
   for(const [page,label] of [['strengths','Strengths'],['imx','IMX / IMR'],['goals','Goals'],['training','Tests / Training'],['analysis','Video analysis'],['standards','Time standards']])sheet.querySelector('.phone-more-pages').append(pageButton(page,label));
   sheet.querySelector('header button').addEventListener('click',()=>sheet.close());
   sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();}});
-  sheet.addEventListener('close',()=>{more.setAttribute('aria-expanded','false');more.focus();});
+  sheet.addEventListener('close',()=>{document.body.classList.remove('phone-sheet-open');more.setAttribute('aria-expanded','false');more.focus({preventScroll:true});});
   function apply(){
     document.body.classList.toggle('phone-layout',preference==='phone'||preference==='auto'&&media.matches);
     document.body.classList.toggle('desktop-layout',preference==='desktop');
