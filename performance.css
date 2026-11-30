@@ -650,3 +650,19 @@ span.time-val{display:inline-block;max-width:100%}
 }
 @media(min-width:1600px){body:not(.phone-layout) .profiles-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){body:not(.phone-layout) .main :is(.btn-secondary,.btn-ghost,.course-toggle button){transition:none;transform:none}}
+
+.reading-progress{position:sticky;top:100px;z-index:4;height:3px;margin:0 0 8px;background:#d5e7f2;pointer-events:none;overflow:hidden}
+.reading-progress>span{display:block;width:100%;height:100%;background:#1685c7;transform:scaleX(0);transform-origin:left}
+.phone-layout .reading-progress{top:56px;background:#d5e7f2}
+html[data-theme=dark] .reading-progress{background:#2b465b}
+html[data-theme=dark] .reading-progress>span{background:#65c8e6}
+@media(prefers-reduced-motion:no-preference){
+  .all-targets[open] .target-table,.phone-fold[open]>.card-section{animation:detail-unfold 220ms cubic-bezier(.16,1,.3,1)}
+  .best-expanded .mobile-race-detail{animation:detail-unfold 180ms cubic-bezier(.16,1,.3,1)}
+  @keyframes detail-unfold{from{opacity:.6;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(hover:hover) and (pointer:fine){
+  .export-bests svg{transition:transform 180ms cubic-bezier(.16,1,.3,1)}
+  .export-bests:hover svg{transform:translateY(2px)}
+}
+@media(prefers-reduced-motion:reduce){.export-bests:hover svg{transform:none}}

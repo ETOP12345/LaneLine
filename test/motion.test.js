@@ -2,6 +2,25 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const createMotion=require('../motion');
 
+test('reading progress is bounded to the active page content',()=>{
+  const {readingPosition}=createMotion({});
+  assert.equal(readingPosition(0,400,1800,800),0);
+  assert.equal(readingPosition(900,400,1800,800),.5);
+  assert.equal(readingPosition(1400,400,1800,800),1);
+  assert.equal(readingPosition(2000,400,1800,800),1);
+  assert.equal(readingPosition(400,400,500,800),0);
+});
+
+test('selected-event chart traces once, stays interruptible and respects reduced motion',()=>{
+  const preference={matches:false},marks=element(),score=element(),trace=element();
+  const motion=createMotion({matchMedia:()=>preference});
+  const container={id:'growth-event-chart',querySelector:selector=>selector==='.growth-trace'?trace:selector.includes('clip-path')?marks:score};
+  motion.chart(container,'50 free');motion.chart(container,'50 free');
+  assert.equal(trace.calls.length,1);assert.equal(trace.calls[0].options.duration,480);
+  motion.chart(container,'100 free');assert.equal(trace.calls[0].cancelled,true);
+  preference.matches=true;motion.chart(container,'200 free');assert.equal(trace.calls.length,2);
+});
+
 test('celebrations are bounded, clean up their particles and respect reduced motion',async()=>{
   const pieces=[],finish=[];
   const document={body:{append(piece){pieces.push(piece);}},createElement(){return {style:{},setAttribute(){},remove(){this.removed=true;},animate(){return {finished:new Promise(resolve=>finish.push(resolve))};}};}};

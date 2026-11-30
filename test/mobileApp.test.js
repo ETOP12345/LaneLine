@@ -37,3 +37,18 @@ test('light suggestion cards keep dark readable text and links in dark mode',()=
   assert.match(css,/html\[data-theme=dark\] \.main \.suggestion-card :is\(h3,p,small,strong,\.section-label\)\{color:#173b59!important/);
   assert.match(css,/html\[data-theme=dark\] \.main \.suggestion-card a\{color:#075ba3!important/);
 });
+
+test('dark-mode contrast overrides cover light panels and dark-surface labels',()=>{
+  const css=read('mobile-app.css');
+  assert.match(css,/:is\(\.signature-event,\.peer-lane,\.arcade-console\).*color:#173b59/);
+  for(const selector of ['.growth-scoreboard strong','.rank-pair strong','.profile-name','.imx-ranks span','.video-heading>span','.log-change[data-direction=add]'])assert.ok(css.includes(selector),selector);
+  assert.match(css,/\.imx-program button\[aria-pressed=true\]\{background:#1268ad;color:white\}/);
+});
+
+test('theme foreground pairs meet normal-text AA contrast',()=>{
+  const lum=hex=>{const values=hex.match(/\w\w/g).map(n=>{const v=parseInt(n,16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return values[0]*.2126+values[1]*.7152+values[2]*.0722;};
+  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  for(const bg of ['edf6ff','eaf7f2','eef8f5','f4f1f8','fbf6eb','f2f7fc','fff0b9'])assert.ok(ratio('173b59',bg)>=4.5,bg);
+  for(const fg of ['9cd7ff','ffb4bf','bcd6e9'])for(const bg of ['192c3c','20384a'])assert.ok(ratio(fg,bg)>=4.5,fg+' on '+bg);
+  assert.ok(ratio('ffffff','1268ad')>=4.5);
+});

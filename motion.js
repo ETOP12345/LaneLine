@@ -5,6 +5,24 @@
   const preference=env.matchMedia?.('(prefers-reduced-motion: reduce)');
   const running=new Map(),seen=new WeakSet(),watched=new Set();
   const ease='cubic-bezier(0.22,1,0.36,1)';
+  function readingPosition(scroll,start,height,viewport){
+    return Math.max(0,Math.min(1,(scroll-start)/Math.max(1,height-viewport)));
+  }
+  function readingProgress(main){
+    if(!main?.prepend||!env.requestAnimationFrame)return;
+    const rail=env.document.createElement('div'),fill=env.document.createElement('span');
+    rail.className='reading-progress';rail.setAttribute('aria-hidden','true');rail.append(fill);main.prepend(rail);
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      const bounds=main.getBoundingClientRect(),scroll=env.scrollY||0;
+      fill.style.transform='scaleX('+readingPosition(scroll,bounds.top+scroll,bounds.height,env.innerHeight).toFixed(4)+')';
+    };
+    const schedule=()=>{if(!frame)frame=env.requestAnimationFrame(update);};
+    env.addEventListener?.('scroll',schedule,{passive:true});env.addEventListener?.('resize',schedule);
+    if(env.ResizeObserver)new env.ResizeObserver(schedule).observe(main);
+    schedule();
+  }
   const waterLanePositions=Array.from({length:13},(_,index)=>.04+index*.92/12);
   function bannerSwimmerScale(width){return Math.max(1,Math.min(3,Math.floor(width*.92/12/28)));}
   function bannerStrokePhase(stroke,elapsed){
@@ -145,6 +163,9 @@
     if(!changed||!key||reduced())return;
     const marks=container.querySelector('.growth-chart > g[clip-path]');
     play(marks,[{opacity:.28},{opacity:1}],{duration:340});
+    if(container.id==='growth-event-chart')play(container.querySelector('.growth-trace'),[
+      {clipPath:'inset(0 98% 0 0)',opacity:.55},{clipPath:'inset(0 0% 0 0)',opacity:1}
+    ],{duration:480});
     play(container.querySelector('.growth-scoreboard'),[
       {opacity:.65,transform:'translateY(6px)'},{opacity:1,transform:'none'}
     ],{duration:280});
@@ -454,8 +475,9 @@
       });
       env.addEventListener?.('resize',updateTab);
       reveal(doc.querySelector('.main'));
+      readingProgress(doc.querySelector('.main'));
     };
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
   }
-  return {init,enter,reveal,updateTab,chart,dialog,reduced,waterLanes,stepWaterRope,waterLetterTarget,laneTransmission,bannerSwimmer,bannerSwimmerScale,bannerStrokePhase,bannerStrokePace,drawBannerSwimmer,prepareWaterLetters,celebrate};
+  return {init,enter,reveal,updateTab,chart,dialog,reduced,waterLanes,stepWaterRope,waterLetterTarget,laneTransmission,bannerSwimmer,bannerSwimmerScale,bannerStrokePhase,bannerStrokePace,drawBannerSwimmer,prepareWaterLetters,celebrate,readingPosition};
 });

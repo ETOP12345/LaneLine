@@ -27,6 +27,17 @@ html[data-theme=dark] .main a{color:#8bceff!important}
 html[data-theme=dark] .main .suggestion-card{color:#173b59}
 html[data-theme=dark] .main .suggestion-card :is(h3,p,small,strong,.section-label){color:#173b59!important}
 html[data-theme=dark] .main .suggestion-card a{color:#075ba3!important;text-decoration:underline;text-underline-offset:3px}
+html[data-theme=dark] .main :is(.signature-event,.peer-lane,.arcade-console){color:#173b59}
+html[data-theme=dark] .main :is(.signature-event,.peer-lane,.arcade-console) :is(h3,h4,p,label,small,strong,span,dt,dd,li,.section-label,.time-val){color:#173b59!important}
+html[data-theme=dark] .main .arcade-console a{color:#075ba3!important}
+html[data-theme=dark] .main :is(.growth-scoreboard strong,.insight-heading>strong,.rank-pair strong,.profile-name,.add-profile-card,.best-row-toggle button){color:#9cd7ff!important}
+html[data-theme=dark] .main :is(.rank-pair,.calendar-weekdays,.arcade-options>span,.imx-ranks span,.imx-program button,.video-heading>span){color:#bcd6e9}
+html[data-theme=dark] #video-status{color:#bcd6e9}
+html[data-theme=dark] .main .imx-program button[aria-pressed=true]{background:#1268ad;color:white}
+html[data-theme=dark] .main .log-change[data-direction=drop]{color:#9cd7ff}
+html[data-theme=dark] .main .log-change[data-direction=add]{color:#ffb4bf}
+html[data-theme=dark] .main :is(.race-log-pager,.meet-day li strong){color:#bcd6e9!important}
+html[data-theme=dark] .page-tab.active{background:#e5f2ff;color:#07519a}
 html[data-theme=dark] :is(.phone-nav,.phone-more-pages button,.appearance-controls,.app-layout-footer [role=group]){background:#192c3c!important;border-color:#344e63!important;color:#c8deef!important}
 html[data-theme=dark] :is(.phone-nav button,.appearance-controls button,.app-layout-footer button){color:#b9d8ed}
 html[data-theme=dark] :is(.phone-nav [aria-current=page],.phone-more [aria-current=page],.appearance-controls [aria-pressed=true],.app-layout-footer [data-layout][aria-pressed=true]){background:#284e69!important;color:#d2eeff!important}

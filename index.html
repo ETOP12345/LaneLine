@@ -2341,7 +2341,7 @@ function renderGrowthChart(rows, options) {
       <line x1="${pad.left}" y1="${height - pad.bottom}" x2="${width - pad.right}" y2="${height - pad.bottom}" stroke="rgba(11,31,58,.16)"/>
       <text x="${pad.left}" y="${height - 16}" font-size="11" fill="#5A7089">${options.mode === 'event' ? formatGrowthDate(new Date(minDate)) : 'First swim'}</text>
       <text x="${width - pad.right}" y="${height - 16}" text-anchor="end" font-size="11" fill="#5A7089">${options.mode === 'event' ? formatGrowthDate(new Date(maxDate)) : 'Latest swim'}</text>
-      <g clip-path="url(#growth-plot-${options.mode})">${lines}</g>
+      <g clip-path="url(#growth-plot-${options.mode})"><g class="growth-trace">${lines}</g></g>
     </svg>
     ${options.mode === 'all' ? `<div class="growth-legend">${legend}</div>` : '<div class="growth-legend"><span><i style="background:var(--green)"></i>Dropped time</span><span><i style="background:var(--red)"></i>Added time</span></div>'}
     <p class="growth-note">${options.mode === 'event' ? 'Seconds improved from first swim · Race date' : options.percent?'Improvement from first swim (%) · Each event spans first to latest swim':'Seconds improved from first swim · Each event spans first to latest swim'}${options.selectedEvent?' · Focus: '+escapeHtml(options.selectedEvent):''}</p>
