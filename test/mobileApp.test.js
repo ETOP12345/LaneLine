@@ -51,4 +51,7 @@ test('theme foreground pairs meet normal-text AA contrast',()=>{
   for(const bg of ['edf6ff','eaf7f2','eef8f5','f4f1f8','fbf6eb','f2f7fc','fff0b9'])assert.ok(ratio('173b59',bg)>=4.5,bg);
   for(const fg of ['9cd7ff','ffb4bf','bcd6e9'])for(const bg of ['192c3c','20384a'])assert.ok(ratio(fg,bg)>=4.5,fg+' on '+bg);
   assert.ok(ratio('ffffff','1268ad')>=4.5);
+  for(const color of ['8bcfff','ffafbd'])assert.ok(ratio(color,'192c3c')>=3,'growth line '+color);
+  assert.ok(ratio('d2e5f3','20384a')>=4.5,'growth legend text');
+  assert.match(read('mobile-app.css'),/growth-chart,\.growth-detail \.growth-legend\)\{--green:#8bcfff;--red:#ffafbd\}/);
 });

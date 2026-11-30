@@ -36,6 +36,8 @@ html[data-theme=dark] #video-status{color:#bcd6e9}
 html[data-theme=dark] .main .imx-program button[aria-pressed=true]{background:#1268ad;color:white}
 html[data-theme=dark] .main .log-change[data-direction=drop]{color:#9cd7ff}
 html[data-theme=dark] .main .log-change[data-direction=add]{color:#ffb4bf}
+html[data-theme=dark] .main :is(.growth-chart,.growth-detail .growth-legend){--green:#8bcfff;--red:#ffafbd}
+html[data-theme=dark] .main .growth-legend>span{background:#20384a;color:#d2e5f3}
 html[data-theme=dark] .main :is(.race-log-pager,.meet-day li strong){color:#bcd6e9!important}
 html[data-theme=dark] .page-tab.active{background:#e5f2ff;color:#07519a}
 html[data-theme=dark] :is(.phone-nav,.phone-more-pages button,.appearance-controls,.app-layout-footer [role=group]){background:#192c3c!important;border-color:#344e63!important;color:#c8deef!important}
