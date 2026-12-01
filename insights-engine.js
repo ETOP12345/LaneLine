@@ -136,6 +136,35 @@
       return {...archetype(rated),year,raceCount:races.length,eventCount:rated.length};
     });
   }
+  function distanceProfile(rows){
+    const definitions=[
+      {key:'sprint',label:'Sprint',range:'50 / 100',color:'#2288c9'},
+      {key:'middle',label:'Middle distance',range:'200 / 400 IM',color:'#13877c'},
+      {key:'distance',label:'Long distance',range:'400-1650 free',color:'#c27829'}
+    ];
+    const best=new Map();
+    for(const entry of rows){
+      if(!Number.isFinite(entry.ratio)||entry.ratio<=0)continue;
+      const key=S.eventKey(entry.row?.event),[distance,stroke]=key.split(' '),n=Number(distance);
+      const band=n===50||n===100?'sprint':n===200||n===400&&stroke==='im'?'middle':stroke==='free'&&[400,500,800,1000,1500,1650].includes(n)?'distance':null;
+      if(!band)continue;
+      const prior=best.get(key);
+      if(!prior||entry.ratio>prior.entry.ratio)best.set(key,{band,entry});
+    }
+    const groups=definitions.map(definition=>{
+      const events=[...best.values()].filter(item=>item.band===definition.key).map(item=>item.entry).sort((a,b)=>b.ratio-a.ratio||String(a.row.event).localeCompare(String(b.row.event)));
+      const evidence=events.slice(0,2);
+      return {...definition,count:events.length,evidence,index:evidence.length?evidence.reduce((sum,r)=>sum+r.ratio,0)/evidence.length:null};
+    });
+    const ranked=groups.filter(g=>g.index!==null).sort((a,b)=>b.index-a.index);
+    if(!ranked.length)return {groups,label:'Not enough rated times',provisional:true,leaders:[]};
+    if(ranked.length===1)return {groups,label:ranked[0].label+' results only',provisional:true,leaders:[ranked[0].key]};
+    const leaders=ranked.filter(g=>g.index>=ranked[0].index*.97).map(g=>g.key);
+    const label=leaders.length===3||leaders.includes('sprint')&&leaders.includes('distance')?'Versatile across distances':
+      leaders.length===2?leaders.includes('sprint')?'Sprint / middle-distance balance':'Middle / long-distance balance':
+      ({sprint:'Sprint-leaning',middle:'Middle-distance leaning',distance:'Distance-leaning'})[leaders[0]];
+    return {groups,label,leaders,provisional:groups.some(g=>g.count<2)};
+  }
   function eventComparison(sw,swimmers,event,course){
     const key=S.eventKey(event),self=bestRows(sw,course).find(r=>S.eventKey(r.event)===key);
     if(!self)return null;
@@ -160,5 +189,5 @@
     if(![now,start,target].every(Number.isFinite)||start<=target) return null;
     return {met:now<=target,drop:Math.max(0,now-target)/100,progress:Math.max(0,Math.min(100,(start-now)/(start-target)*100))};
   }
-  return {bestRows,strengths,comparePeerStrength,signatureEvents,archetype,yearlyArchetypes,eventComparison,goalProgress,raceLog,raceCalendar,dayKey,raceDate,personalBestSpotlight};
+  return {bestRows,strengths,comparePeerStrength,signatureEvents,archetype,yearlyArchetypes,distanceProfile,eventComparison,goalProgress,raceLog,raceCalendar,dayKey,raceDate,personalBestSpotlight};
 });

@@ -1810,6 +1810,7 @@ function renderInsights(page) {
     out.insertAdjacentHTML('afterbegin',`<section class="archetype-section"><canvas id="stroke-donut" class="archetype-chart" width="460" height="460" role="img" aria-label="Stroke strength distribution. Values listed alongside the chart."></canvas><div><div class="section-label">${escapeHtml(course)} swimmer type</div><h3>${escapeHtml(type.label)}</h3><ul class="stroke-legend">${type.groups.map(g=>`<li><i style="background:${g.color}"></i><span>${escapeHtml(g.label)}<small>${g.best?escapeHtml(g.best.row.event)+' · '+escapeHtml(g.best.row.time):'No standard-rated time'}</small></span><strong>${(g.share*100).toFixed(1)}%</strong></li>`).join('')}</ul>${type.provisional?'<p class="insight-meta">Provisional: fewer than three strokes have standard-rated times.</p>':''}</div></section><details class="archetype-method"><summary>About this swimmer type</summary><p>LaneLine estimate, not USA Swimming's official archetype. Each stroke uses its strongest AAAA pace index across saved best times for this course. Chart shares emphasize relative strengths; they are not percentiles or race-count shares. A second stroke within 3% of the top index produces a dual type; three or more produce all-round. Fewer than three rated strokes produces an emerging type. Current profile age is used for standards, including older saved swims.</p></details>`);
     drawStrokeDonut(type);
     out.querySelector('.archetype-section .section-label').textContent=`All-time · ${course} swimmer type`;
+    out.querySelector('.archetype-method').insertAdjacentHTML('afterend',renderDistanceProfile(rows,course));
     renderYearlyStrengths(sw,course);
     return;
   }
@@ -1823,6 +1824,11 @@ function renderInsights(page) {
   out.insertAdjacentHTML('beforeend',renderMeetPlanner(sw));
 }
 function readPersonalGoals(){try{const value=JSON.parse(localStorage.getItem('laneline-personal-goals')||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}}
+function renderDistanceProfile(rows,course){
+  const profile=LaneLineInsights.distanceProfile(rows);
+  const maximum=Math.max(1,...profile.groups.map(group=>group.index||0));
+  return `<section class="distance-profile" aria-labelledby="distance-profile-title"><div class="distance-profile-heading"><div><h3 id="distance-profile-title">Race distance profile</h3><p class="distance-profile-type">${escapeHtml(profile.label)}</p></div><span class="distance-profile-status">${escapeHtml(course)}${profile.provisional?' · Limited coverage':''}</span></div><div class="distance-profile-bands">${profile.groups.map(group=>`<div class="distance-band"><div class="distance-band-heading"><h4>${escapeHtml(group.label)}</h4><strong>${group.index===null?'Not rated':group.index.toFixed(2)+'x'}</strong></div><div class="distance-track" aria-hidden="true"><span style="width:${group.index===null?0:group.index/maximum*100}%;background:${group.color}"></span></div><p class="distance-band-meta">${escapeHtml(group.range)} · ${group.count} rated ${group.count===1?'event':'events'}</p>${group.evidence.map(entry=>`<p class="distance-evidence"><span>${escapeHtml(entry.row.event)}</span><strong>${escapeHtml(entry.row.time)}</strong></p>`).join('')||'<p class="distance-band-meta">No standard-rated results saved</p>'}</div>`).join('')}</div><details class="distance-profile-method"><summary>How this profile is estimated</summary><p>LaneLine estimate, not an official classification or a limit on your potential. Each index averages your two strongest distinct events in that distance band, using the current age-group AAAA cut divided by your best time in the selected course. Higher is stronger relative to that benchmark; it is not a percentile. Bands within 3% of the strongest index are treated as balanced. 400 IM is middle distance; 400/500 freestyle and longer are long distance. Missing bands or fewer than two rated events in a band mean limited coverage.</p></details></section>`;
+}
 function renderMeetPlanner(sw){
   if(typeof LaneLineMeets==='undefined')return '';
   const date=value=>value?new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Not confirmed';
@@ -1841,7 +1847,7 @@ function renderYearlyStrengths(sw,course){
   const section=document.createElement('section');section.className='year-history';
   section.innerHTML=`<h3>Strengths through the years</h3><p class="insight-meta">Calendar-year results · ${escapeHtml(course)} · Same current-age AAAA benchmark across all years, not historical age rankings. Only saved, dated swims are included.</p>${history.length?`<div class="year-layout"><div class="year-list" role="group" aria-label="Yearly swimmer types">${history.map((type,i)=>`<button class="year-option" type="button" aria-pressed="${i===0}" data-year="${type.year}"><strong>${type.year}</strong><span>${escapeHtml(type.label)}</span><span>${type.raceCount} swims · ${type.eventCount} events${type.provisional?' · Provisional':''}</span></button>`).join('')}</div><div class="year-detail" id="year-strength-detail" aria-live="polite"></div></div>`:'<p class="insight-meta">No dated swims saved for this course yet.</p>'}`;
   const parent=document.getElementById('strengths-results');
-  parent.querySelector('.archetype-method').after(section);
+  parent.querySelector('.distance-profile').after(section);
   function selectYear(type){
     for(const button of section.querySelectorAll('.year-option'))button.setAttribute('aria-pressed',String(Number(button.dataset.year)===type.year));
     const detail=section.querySelector('.year-detail');
