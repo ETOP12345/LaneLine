@@ -133,20 +133,19 @@
     }
     return [...years.entries()].sort((a,b)=>b[0]-a[0]).map(([year,races])=>{
       const rated=strengths({...sw,bestTimes:races},[],course,data);
-      return {...archetype(rated),year,raceCount:races.length,eventCount:rated.length};
+      return {...archetype(rated),distance:distanceProfile(rated),combinedLabel:swimmerType(rated),year,raceCount:races.length,eventCount:rated.length};
     });
   }
   function distanceProfile(rows){
     const definitions=[
       {key:'sprint',label:'Sprint',range:'50 / 100',color:'#2288c9'},
-      {key:'middle',label:'Middle distance',range:'200 / 400 IM',color:'#13877c'},
-      {key:'distance',label:'Long distance',range:'400-1650 free',color:'#c27829'}
+      {key:'distance',label:'Long distance',range:'200 and longer',color:'#13877c'}
     ];
     const best=new Map();
     for(const entry of rows){
       if(!Number.isFinite(entry.ratio)||entry.ratio<=0)continue;
       const key=S.eventKey(entry.row?.event),[distance,stroke]=key.split(' '),n=Number(distance);
-      const band=n===50||n===100?'sprint':n===200||n===400&&stroke==='im'?'middle':stroke==='free'&&[400,500,800,1000,1500,1650].includes(n)?'distance':null;
+      const band=n===50||n===100?'sprint':[200,400,500,800,1000,1500,1650].includes(n)?'distance':null;
       if(!band)continue;
       const prior=best.get(key);
       if(!prior||entry.ratio>prior.entry.ratio)best.set(key,{band,entry});
@@ -157,13 +156,24 @@
       return {...definition,count:events.length,evidence,index:evidence.length?evidence.reduce((sum,r)=>sum+r.ratio,0)/evidence.length:null};
     });
     const ranked=groups.filter(g=>g.index!==null).sort((a,b)=>b.index-a.index);
+    const top=ranked[0]?.index||0;
+    const total=ranked.reduce((sum,g)=>sum+Math.exp((g.index-top)/.06),0);
+    for(const group of groups)group.share=group.index===null?0:Math.exp((group.index-top)/.06)/total;
     if(!ranked.length)return {groups,label:'Not enough rated times',provisional:true,leaders:[]};
     if(ranked.length===1)return {groups,label:ranked[0].label+' results only',provisional:true,leaders:[ranked[0].key]};
     const leaders=ranked.filter(g=>g.index>=ranked[0].index*.97).map(g=>g.key);
-    const label=leaders.length===3||leaders.includes('sprint')&&leaders.includes('distance')?'Versatile across distances':
-      leaders.length===2?leaders.includes('sprint')?'Sprint / middle-distance balance':'Middle / long-distance balance':
-      ({sprint:'Sprint-leaning',middle:'Middle-distance leaning',distance:'Distance-leaning'})[leaders[0]];
+    const label=leaders.length===2?'Sprint / long-distance balance':leaders[0]==='sprint'?'Sprint-leaning':'Long-distance leaning';
     return {groups,label,leaders,provisional:groups.some(g=>g.count<2)};
+  }
+  function swimmerType(rows){
+    const stroke=archetype(rows),distance=distanceProfile(rows);
+    const ranked=stroke.groups.filter(g=>g.best).sort((a,b)=>b.best.ratio-a.best.ratio);
+    if(!ranked.length||!distance.leaders.length)return 'Not enough rated times';
+    const close=ranked.filter(g=>g.best.ratio>=ranked[0].best.ratio*.97);
+    const names={breast:'breaststroker',free:'freestyler',back:'backstroker',fly:'butterfly swimmer',im:'IM swimmer'};
+    const specialty=close.length>=3?'all-round swimmer':close.map(g=>names[g.key]).join(' / ');
+    const prefix=distance.leaders.length===2?'Sprint / long-distance':distance.leaders[0]==='sprint'?'Sprint':'Long-distance';
+    return prefix+' '+specialty;
   }
   function eventComparison(sw,swimmers,event,course){
     const key=S.eventKey(event),self=bestRows(sw,course).find(r=>S.eventKey(r.event)===key);
@@ -189,5 +199,5 @@
     if(![now,start,target].every(Number.isFinite)||start<=target) return null;
     return {met:now<=target,drop:Math.max(0,now-target)/100,progress:Math.max(0,Math.min(100,(start-now)/(start-target)*100))};
   }
-  return {bestRows,strengths,comparePeerStrength,signatureEvents,archetype,yearlyArchetypes,distanceProfile,eventComparison,goalProgress,raceLog,raceCalendar,dayKey,raceDate,personalBestSpotlight};
+  return {bestRows,strengths,comparePeerStrength,signatureEvents,archetype,yearlyArchetypes,distanceProfile,swimmerType,eventComparison,goalProgress,raceLog,raceCalendar,dayKey,raceDate,personalBestSpotlight};
 });

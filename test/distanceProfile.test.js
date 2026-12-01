@@ -1,41 +1,53 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const {distanceProfile} = require('../insights-engine');
-const rated = (event, ratio) => ({row: {event, time: '1:00.00'}, ratio});
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const I=require('../insights-engine');
+const rated=(event,ratio)=>({row:{event,time:'1:00.00'},ratio});
 
-test('distance profile compares standards indices rather than raw race times', () => {
-  for (const [event, label] of [['100 Free SCY', 'Sprint-leaning'], ['200 Fly SCY', 'Middle-distance leaning'], ['1650 Free SCY', 'Distance-leaning']]) {
-    const result = distanceProfile([rated('50 Free SCY', .7), rated('200 Free SCY', .7), rated('500 Free SCY', .7), rated(event, .95)]);
-    assert.equal(result.label, label);
-  }
+test('exactly two bands; all 200s and 400 IM are long distance',()=>{
+  const result=I.distanceProfile(['200 Free','200 Back','200 Breast','200 Fly','200 IM','400 IM','500 Free','1500 Free','1650 Free'].map(e=>rated(e,.9)));
+  assert.equal(result.groups.length,2);
+  assert.equal(result.groups[0].count,0);
+  assert.equal(result.groups[1].count,9);
+  assert.equal(result.label,'Long distance results only');
 });
-
-test('distance profile recognizes balanced categories within three percent', () => {
-  assert.equal(distanceProfile([rated('50 Free', 1), rated('200 Free', .98), rated('500 Free', .97)]).label, 'Versatile across distances');
-  assert.equal(distanceProfile([rated('50 Free', 1), rated('200 Free', .98), rated('500 Free', .8)]).label, 'Sprint / middle-distance balance');
-  assert.equal(distanceProfile([rated('50 Free', .8), rated('200 Free', 1), rated('500 Free', .98)]).label, 'Middle / long-distance balance');
+test('labels compare indices, with a three percent balanced tolerance',()=>{
+  assert.equal(I.distanceProfile([rated('50 Free',1),rated('200 Free',.8)]).label,'Sprint-leaning');
+  assert.equal(I.distanceProfile([rated('100 Free',.8),rated('400 IM',1)]).label,'Long-distance leaning');
+  assert.equal(I.distanceProfile([rated('100 Free',1),rated('200 Free',.98)]).label,'Sprint / long-distance balance');
 });
-
-test('400 IM is middle distance while long freestyle belongs to distance', () => {
-  const result = distanceProfile(['400 IM LCM', '400 Freestyle LCM', '500 Free SCY', '1500 Free LCM', '1650 Free SCY'].map(event => rated(event, .8)));
-  assert.equal(result.groups[1].count, 1);
-  assert.equal(result.groups[2].count, 4);
+test('pie shares emphasize relative ability, not race count',()=>{
+  const rows=[rated('50 Free',.9),rated('100 Free',.8),rated('200 Free',.8),rated('500 Free',.9)];
+  const profile=I.distanceProfile(rows);
+  assert.equal(profile.groups[0].share,.5);
+  assert.equal(profile.groups[1].share,.5);
+  assert.deepEqual(I.distanceProfile([...rows,rated('200 Fly',.2)]).groups.map(g=>g.share),[.5,.5]);
 });
-
-test('uses two strongest distinct events and ignores invalid ratings', () => {
-  const rows = [rated('100 Freestyle SCY', .9), rated('100 Free SCY', .95), rated('50 Free SCY', .85), rated('100 Back SCY', .4), rated('25 Free SCY', 1.5), rated('200 Free SCY', NaN), rated('500 Free SCY', 0)];
-  const before = JSON.stringify(rows);
-  const result = distanceProfile(rows);
-  assert.equal(result.groups[0].count, 3);
-  assert.ok(Math.abs(result.groups[0].index - .9) < 1e-10);
-  assert.equal(result.groups[0].evidence.length, 2);
-  assert.equal(result.label, 'Sprint results only');
-  assert.equal(JSON.stringify(rows), before);
+test('deduplicates events, ignores invalid ratings and leaves inputs alone',()=>{
+  const rows=[rated('100 Freestyle SCY',.9),rated('100 Free SCY',.95),rated('50 Free SCY',.85),rated('100 Back SCY',.4),rated('25 Free SCY',1.5),rated('200 Free SCY',NaN),rated('500 Free SCY',0)];
+  const before=JSON.stringify(rows),result=I.distanceProfile(rows);
+  assert.equal(result.groups[0].count,3);
+  assert.ok(Math.abs(result.groups[0].index-.9)<1e-10);
+  assert.equal(result.groups[0].evidence.length,2);
+  assert.equal(result.provisional,true);
+  assert.equal(JSON.stringify(rows),before);
+  assert.ok(I.distanceProfile([]).groups.every(g=>g.share===0));
 });
-
-test('missing or sparse coverage remains provisional', () => {
-  assert.equal(distanceProfile([]).label, 'Not enough rated times');
-  assert.equal(distanceProfile([rated('100 Free', .9), rated('500 Free', .8)]).provisional, true);
-  const complete = ['50 Free', '100 Free', '200 Free', '200 Back', '500 Free', '1650 Free'].map(event => rated(event, .9));
-  assert.equal(distanceProfile(complete).provisional, false);
+test('combined type joins distance and stroke and handles dual or missing strengths',()=>{
+  assert.equal(I.swimmerType([rated('50 Free',1),rated('200 Free',.8)]),'Sprint freestyler');
+  assert.equal(I.swimmerType([rated('50 Breast',.8),rated('200 Breast',1)]),'Long-distance breaststroker');
+  assert.equal(I.swimmerType([rated('50 Breast',1),rated('100 Back',.99)]),'Sprint breaststroker / backstroker');
+  assert.equal(I.swimmerType([]),'Not enough rated times');
+});
+test('yearly distance and combined type use only that years races and selected course',()=>{
+  const data=require('../time-standards.json');
+  const race=(event,time,date)=>({event,time,date,meet:'Test'});
+  const history=[race('50 Free SCY','25.00','2025-10-01'),race('200 Breast SCY','2:10.00','2026-10-01'),race('50 Free LCM','24.00','2026-10-01')];
+  const swimmer={id:'test',division:'boys',ageGroup:'12',timeHistory:history,bestTimes:history};
+  const years=I.yearlyArchetypes(swimmer,'SCY',data);
+  assert.deepEqual(years.map(y=>y.year),[2026,2025]);
+  assert.equal(years[0].combinedLabel,'Long-distance breaststroker');
+  assert.equal(years[1].combinedLabel,'Sprint freestyler');
+  assert.equal(years[0].distance.groups[0].count,0);
+  assert.equal(years[1].distance.groups[1].count,0);
+  assert.ok(years.every(y=>y.distance.provisional));
 });
