@@ -708,7 +708,7 @@ footer span{color:var(--lane)}
 <script src="insights-engine.js"></script>
 <script src="imx-imr.js"></script>
 <script src="video-analysis-client.js"></script>
-<script src="favorite-refresh.js"></script>
+<script src="favorite-refresh.js?v=20261205"></script>
 <script src="rankings-engine.js"></script>
 <script src="relay-engine.js"></script>
 <script src="rankings-dashboard.js"></script>
@@ -1204,7 +1204,10 @@ function timeHistoryKey(row) {
 }
 
 // ─── INIT ─────────────────────────────────────────────────
-const favoriteTimeChecks=LaneLineFavoriteRefresh.create({storage:localStorage,isFavorite:id=>swimmerFavorites().has(id),getSwimmer:id=>appState.swimmers.find(sw=>sw.id===id),refresh:refreshSwimmerBestTimes,onChange:()=>renderProfilesPage()});
+const favoriteTimeChecks=window.LaneLineFavoriteRefresh?.create({storage:localStorage,isFavorite:id=>swimmerFavorites().has(id),getSwimmer:id=>appState.swimmers.find(sw=>sw.id===id),refresh:refreshSwimmerBestTimes,onChange:()=>renderProfilesPage()})||{
+  request(){alert('Time checks are unavailable. Reload LaneLine to retry. Your saved times are still available.');},
+  remove(){},resume(){},reconcile(){},status(){return null;}
+};
 loadState();
 seedUsaSwimmingProfiles();
 updateNavAccount();
