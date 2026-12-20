@@ -1,0 +1,17 @@
+{
+  "meet": "2026 PN 14&Under Short Course Championships",
+  "scope": "Original nine swimmers; meet-only refresh, not a complete roster refresh",
+  "complete": true,
+  "checked": [
+    {"name":"Ethan Wang","memberId":"9DCE8A4B52EF4A","allTimesCount":316,"meetRows":12,"imported":true},
+    {"name":"Quinlan Tian","memberId":"529E741DB1114E","allTimesCount":214,"meetRows":12,"imported":true},
+    {"name":"Iris Wang","memberId":"C8B64773962AF0","allTimesCount":188,"meetRows":0,"imported":false},
+    {"name":"Alex Wang","memberId":"03A64F943FE144","allTimesCount":404,"meetRows":5,"imported":true},
+    {"name":"Aditeya Verma","memberId":"08104D29B8F2BE","allTimesCount":313,"meetRows":12,"imported":true},
+    {"name":"Jayden Sun","memberId":"7EFADA7A593345","allTimesCount":367,"meetRows":9,"imported":true},
+    {"name":"Andrew Ouyang","memberId":"1D0A99255F1747","allTimesCount":209,"meetRows":0,"imported":false},
+    {"name":"Max Sun","memberId":"F889DA85F5164C","allTimesCount":335,"meetRows":6,"imported":true},
+    {"name":"Dan Sun","memberId":"9C37DAB7527E4C","allTimesCount":291,"meetRows":4,"imported":true}
+  ],
+  "pending": []
+}

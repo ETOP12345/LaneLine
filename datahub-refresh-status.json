@@ -1,23 +1,23 @@
 {
   "status": "manual",
-  "checkedAt": "2026-11-25T05:54:33.130Z",
+  "checkedAt": "2026-12-20T03:28:57.179Z",
   "swimmers": {
     "9DCE8A4B52EF4A": {
       "status": "manual",
-      "checkedAt": "2026-11-25T04:26:28.032Z",
+      "checkedAt": "2026-12-20T03:25:10.744Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T04:26:28.032Z",
-      "savedRows": 331,
-      "newestSwim": "11/22/2026",
+      "lastImportedAt": "2026-12-20T03:25:10.744Z",
+      "savedRows": 343,
+      "newestSwim": "12/13/2026",
       "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "529E741DB1114E": {
       "status": "manual",
-      "checkedAt": "2026-11-25T05:06:52.527Z",
+      "checkedAt": "2026-12-20T03:25:10.744Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T05:06:52.527Z",
-      "savedRows": 207,
-      "newestSwim": "11/22/2026",
+      "lastImportedAt": "2026-12-20T03:25:10.744Z",
+      "savedRows": 219,
+      "newestSwim": "12/13/2026",
       "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "C8B64773962AF0": {
@@ -32,30 +32,30 @@
     },
     "03A64F943FE144": {
       "status": "manual",
-      "checkedAt": "2026-11-25T05:09:26.839Z",
+      "checkedAt": "2026-12-20T03:25:51.665Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T05:09:26.839Z",
-      "savedRows": 376,
-      "mode": "best-times-only",
-      "note": "Verified personal bests in the signed-in Data Hub; existing race history preserved."
+      "lastImportedAt": "2026-12-20T03:25:51.665Z",
+      "savedRows": 381,
+      "newestSwim": "12/13/2026",
+      "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "08104D29B8F2BE": {
       "status": "manual",
-      "checkedAt": "2026-11-25T05:06:22.962Z",
+      "checkedAt": "2026-12-20T03:26:25.756Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T05:06:22.962Z",
-      "savedRows": 301,
-      "newestSwim": "11/22/2026",
+      "lastImportedAt": "2026-12-20T03:26:25.756Z",
+      "savedRows": 313,
+      "newestSwim": "12/13/2026",
       "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "7EFADA7A593345": {
       "status": "manual",
-      "checkedAt": "2026-11-25T05:09:43.044Z",
+      "checkedAt": "2026-12-20T03:26:55.758Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T05:09:43.044Z",
-      "savedRows": 340,
-      "mode": "best-times-only",
-      "note": "Verified personal bests in the signed-in Data Hub; existing race history preserved."
+      "lastImportedAt": "2026-12-20T03:26:55.758Z",
+      "savedRows": 349,
+      "newestSwim": "12/13/2026",
+      "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "1D0A99255F1747": {
       "status": "failed",
@@ -68,22 +68,21 @@
       "error": "USA Swimming denied access. Configure or renew USA_SWIMMING_AUTHORIZATION in GitHub Actions secrets."
     },
     "F889DA85F5164C": {
-      "status": "failed",
-      "checkedAt": "2026-10-31T18:44:27.167Z",
+      "status": "manual",
+      "checkedAt": "2026-12-20T03:28:03.108Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-10-29T23:30:47.590Z",
-      "savedRows": 315,
-      "newestSwim": "10/18/2026",
-      "note": "Verified in the signed-in Data Hub. Unattended API access remains separate.",
-      "error": "USA Swimming denied access. Configure or renew USA_SWIMMING_AUTHORIZATION in GitHub Actions secrets."
+      "lastImportedAt": "2026-12-20T03:28:03.108Z",
+      "savedRows": 323,
+      "newestSwim": "12/13/2026",
+      "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "9C37DAB7527E4C": {
       "status": "manual",
-      "checkedAt": "2026-11-25T05:07:31.159Z",
+      "checkedAt": "2026-12-20T03:28:57.179Z",
       "lastSuccessAt": null,
-      "lastImportedAt": "2026-11-25T05:07:31.159Z",
-      "savedRows": 289,
-      "newestSwim": "11/21/2026",
+      "lastImportedAt": "2026-12-20T03:28:57.179Z",
+      "savedRows": 293,
+      "newestSwim": "12/13/2026",
       "note": "Verified in the signed-in Data Hub. Unattended API access remains separate."
     },
     "E342A681F17C40": {
